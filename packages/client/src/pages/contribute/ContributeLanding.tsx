@@ -55,7 +55,8 @@ const TagCount: React.FC<{ study: Study }> = ({ study }) => {
   const count = useCountTagsByUserForStudyQuery({
     variables: {
       study: study._id
-    }
+    },
+    fetchPolicy: 'network-only'
   });
 
   console.log(count);
