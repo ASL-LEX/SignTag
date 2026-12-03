@@ -1,22 +1,26 @@
 /* Generated File DO NOT EDIT. */
 /* tslint:disable */
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from './graphql';
 
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type LexiconByKeyQueryVariables = Types.Exact<{
-  lexicon: Types.Scalars['String']['input'];
-  key: Types.Scalars['String']['input'];
+export type LexiconByKeyQueryVariables = Exact<{
+  lexicon: string;
+  key: string;
 }>;
 
 
-export type LexiconByKeyQuery = { __typename?: 'Query', lexiconByKey: { __typename?: 'LexiconEntry', key: string, primary: string, video: string, lexicon: string, associates: Array<string>, fields: any } };
+export type LexiconByKeyQuery = { lexiconByKey: { key: string, primary: string, video: string, lexicon: string, associates: Array<string>, fields: unknown } };
 
-export type LexFindAllQueryVariables = Types.Exact<{ [key: string]: never; }>;
+export type LexFindAllQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type LexFindAllQuery = { __typename?: 'Query', lexFindAll: Array<{ __typename?: 'Lexicon', _id: string, name: string, schema: any }> };
+export type LexFindAllQuery = { lexFindAll: Array<{ _id: string, name: string, schema: unknown }> };
 
 
 export const LexiconByKeyDocument = gql`
@@ -49,7 +53,7 @@ export const LexiconByKeyDocument = gql`
  *   },
  * });
  */
-export function useLexiconByKeyQuery(baseOptions: Apollo.QueryHookOptions<LexiconByKeyQuery, LexiconByKeyQueryVariables>) {
+export function useLexiconByKeyQuery(baseOptions: Apollo.QueryHookOptions<LexiconByKeyQuery, LexiconByKeyQueryVariables> & ({ variables: LexiconByKeyQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<LexiconByKeyQuery, LexiconByKeyQueryVariables>(LexiconByKeyDocument, options);
       }
@@ -57,8 +61,16 @@ export function useLexiconByKeyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptio
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<LexiconByKeyQuery, LexiconByKeyQueryVariables>(LexiconByKeyDocument, options);
         }
+// @ts-ignore
+export function useLexiconByKeySuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<LexiconByKeyQuery, LexiconByKeyQueryVariables>): Apollo.UseSuspenseQueryResult<LexiconByKeyQuery, LexiconByKeyQueryVariables>;
+export function useLexiconByKeySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<LexiconByKeyQuery, LexiconByKeyQueryVariables>): Apollo.UseSuspenseQueryResult<LexiconByKeyQuery | undefined, LexiconByKeyQueryVariables>;
+export function useLexiconByKeySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<LexiconByKeyQuery, LexiconByKeyQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<LexiconByKeyQuery, LexiconByKeyQueryVariables>(LexiconByKeyDocument, options);
+        }
 export type LexiconByKeyQueryHookResult = ReturnType<typeof useLexiconByKeyQuery>;
 export type LexiconByKeyLazyQueryHookResult = ReturnType<typeof useLexiconByKeyLazyQuery>;
+export type LexiconByKeySuspenseQueryHookResult = ReturnType<typeof useLexiconByKeySuspenseQuery>;
 export type LexiconByKeyQueryResult = Apollo.QueryResult<LexiconByKeyQuery, LexiconByKeyQueryVariables>;
 export const LexFindAllDocument = gql`
     query lexFindAll {
@@ -93,6 +105,14 @@ export function useLexFindAllLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<LexFindAllQuery, LexFindAllQueryVariables>(LexFindAllDocument, options);
         }
+// @ts-ignore
+export function useLexFindAllSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<LexFindAllQuery, LexFindAllQueryVariables>): Apollo.UseSuspenseQueryResult<LexFindAllQuery, LexFindAllQueryVariables>;
+export function useLexFindAllSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<LexFindAllQuery, LexFindAllQueryVariables>): Apollo.UseSuspenseQueryResult<LexFindAllQuery | undefined, LexFindAllQueryVariables>;
+export function useLexFindAllSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<LexFindAllQuery, LexFindAllQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<LexFindAllQuery, LexFindAllQueryVariables>(LexFindAllDocument, options);
+        }
 export type LexFindAllQueryHookResult = ReturnType<typeof useLexFindAllQuery>;
 export type LexFindAllLazyQueryHookResult = ReturnType<typeof useLexFindAllLazyQuery>;
+export type LexFindAllSuspenseQueryHookResult = ReturnType<typeof useLexFindAllSuspenseQuery>;
 export type LexFindAllQueryResult = Apollo.QueryResult<LexFindAllQuery, LexFindAllQueryVariables>;

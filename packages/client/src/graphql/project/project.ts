@@ -1,35 +1,44 @@
 /* Generated File DO NOT EDIT. */
 /* tslint:disable */
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../graphql';
 
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type GetProjectsQueryVariables = Types.Exact<{ [key: string]: never; }>;
+export type ProjectCreate = {
+  description: string;
+  name: string;
+};
+
+export type GetProjectsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetProjectsQuery = { __typename?: 'Query', getProjects: Array<{ __typename?: 'Project', _id: string, name: string, description: string, created: any }> };
+export type GetProjectsQuery = { getProjects: Array<{ _id: string, name: string, description: string, created: unknown }> };
 
-export type ProjectExistsQueryVariables = Types.Exact<{
-  name: Types.Scalars['String']['input'];
+export type ProjectExistsQueryVariables = Exact<{
+  name: string;
 }>;
 
 
-export type ProjectExistsQuery = { __typename?: 'Query', projectExists: boolean };
+export type ProjectExistsQuery = { projectExists: boolean };
 
-export type CreateProjectMutationVariables = Types.Exact<{
+export type CreateProjectMutationVariables = Exact<{
   project: Types.ProjectCreate;
 }>;
 
 
-export type CreateProjectMutation = { __typename?: 'Mutation', signLabCreateProject: { __typename?: 'Project', name: string, description: string } };
+export type CreateProjectMutation = { signLabCreateProject: { name: string, description: string } };
 
-export type DeleteProjectMutationVariables = Types.Exact<{
-  project: Types.Scalars['ID']['input'];
+export type DeleteProjectMutationVariables = Exact<{
+  project: string | number;
 }>;
 
 
-export type DeleteProjectMutation = { __typename?: 'Mutation', deleteProject: boolean };
+export type DeleteProjectMutation = { deleteProject: boolean };
 
 
 export const GetProjectsDocument = gql`
@@ -66,8 +75,16 @@ export function useGetProjectsLazyQuery(baseOptions?: Apollo.LazyQueryHookOption
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetProjectsQuery, GetProjectsQueryVariables>(GetProjectsDocument, options);
         }
+// @ts-ignore
+export function useGetProjectsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetProjectsQuery, GetProjectsQueryVariables>): Apollo.UseSuspenseQueryResult<GetProjectsQuery, GetProjectsQueryVariables>;
+export function useGetProjectsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProjectsQuery, GetProjectsQueryVariables>): Apollo.UseSuspenseQueryResult<GetProjectsQuery | undefined, GetProjectsQueryVariables>;
+export function useGetProjectsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProjectsQuery, GetProjectsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetProjectsQuery, GetProjectsQueryVariables>(GetProjectsDocument, options);
+        }
 export type GetProjectsQueryHookResult = ReturnType<typeof useGetProjectsQuery>;
 export type GetProjectsLazyQueryHookResult = ReturnType<typeof useGetProjectsLazyQuery>;
+export type GetProjectsSuspenseQueryHookResult = ReturnType<typeof useGetProjectsSuspenseQuery>;
 export type GetProjectsQueryResult = Apollo.QueryResult<GetProjectsQuery, GetProjectsQueryVariables>;
 export const ProjectExistsDocument = gql`
     query projectExists($name: String!) {
@@ -91,7 +108,7 @@ export const ProjectExistsDocument = gql`
  *   },
  * });
  */
-export function useProjectExistsQuery(baseOptions: Apollo.QueryHookOptions<ProjectExistsQuery, ProjectExistsQueryVariables>) {
+export function useProjectExistsQuery(baseOptions: Apollo.QueryHookOptions<ProjectExistsQuery, ProjectExistsQueryVariables> & ({ variables: ProjectExistsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<ProjectExistsQuery, ProjectExistsQueryVariables>(ProjectExistsDocument, options);
       }
@@ -99,8 +116,16 @@ export function useProjectExistsLazyQuery(baseOptions?: Apollo.LazyQueryHookOpti
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<ProjectExistsQuery, ProjectExistsQueryVariables>(ProjectExistsDocument, options);
         }
+// @ts-ignore
+export function useProjectExistsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ProjectExistsQuery, ProjectExistsQueryVariables>): Apollo.UseSuspenseQueryResult<ProjectExistsQuery, ProjectExistsQueryVariables>;
+export function useProjectExistsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ProjectExistsQuery, ProjectExistsQueryVariables>): Apollo.UseSuspenseQueryResult<ProjectExistsQuery | undefined, ProjectExistsQueryVariables>;
+export function useProjectExistsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ProjectExistsQuery, ProjectExistsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<ProjectExistsQuery, ProjectExistsQueryVariables>(ProjectExistsDocument, options);
+        }
 export type ProjectExistsQueryHookResult = ReturnType<typeof useProjectExistsQuery>;
 export type ProjectExistsLazyQueryHookResult = ReturnType<typeof useProjectExistsLazyQuery>;
+export type ProjectExistsSuspenseQueryHookResult = ReturnType<typeof useProjectExistsSuspenseQuery>;
 export type ProjectExistsQueryResult = Apollo.QueryResult<ProjectExistsQuery, ProjectExistsQueryVariables>;
 export const CreateProjectDocument = gql`
     mutation createProject($project: ProjectCreate!) {

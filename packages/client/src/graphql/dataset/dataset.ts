@@ -1,49 +1,66 @@
 /* Generated File DO NOT EDIT. */
 /* tslint:disable */
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../graphql';
 
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type GetDatasetsQueryVariables = Types.Exact<{ [key: string]: never; }>;
+export type CreateDatasetDownloadRequest = {
+  dataset: string | number;
+};
+
+export type DatasetCreate = {
+  description: string;
+  name: string;
+};
+
+export type DownloadStatus =
+  | 'IN_PROGRESS'
+  | 'READY';
+
+export type GetDatasetsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetDatasetsQuery = { __typename?: 'Query', getDatasets: Array<{ __typename?: 'Dataset', _id: string, name: string, description: string }> };
+export type GetDatasetsQuery = { getDatasets: Array<{ _id: string, name: string, description: string }> };
 
-export type DatasetExistsQueryVariables = Types.Exact<{
-  name: Types.Scalars['String']['input'];
+export type DatasetExistsQueryVariables = Exact<{
+  name: string;
 }>;
 
 
-export type DatasetExistsQuery = { __typename?: 'Query', datasetExists: boolean };
+export type DatasetExistsQuery = { datasetExists: boolean };
 
-export type GetDatasetsByProjectQueryVariables = Types.Exact<{
-  project: Types.Scalars['ID']['input'];
+export type GetDatasetsByProjectQueryVariables = Exact<{
+  project: string | number;
 }>;
 
 
-export type GetDatasetsByProjectQuery = { __typename?: 'Query', getDatasetsByProject: Array<{ __typename?: 'Dataset', _id: string, name: string, description: string }> };
+export type GetDatasetsByProjectQuery = { getDatasetsByProject: Array<{ _id: string, name: string, description: string }> };
 
-export type CreateDatasetMutationVariables = Types.Exact<{
+export type CreateDatasetMutationVariables = Exact<{
   dataset: Types.DatasetCreate;
 }>;
 
 
-export type CreateDatasetMutation = { __typename?: 'Mutation', createDataset: { __typename?: 'Dataset', _id: string, name: string, description: string } };
+export type CreateDatasetMutation = { createDataset: { _id: string, name: string, description: string } };
 
-export type CreateDatasetDownloadMutationVariables = Types.Exact<{
+export type CreateDatasetDownloadMutationVariables = Exact<{
   downloadRequest: Types.CreateDatasetDownloadRequest;
 }>;
 
 
-export type CreateDatasetDownloadMutation = { __typename?: 'Mutation', createDatasetDownload: { __typename?: 'DatasetDownloadRequest', _id: string, date: any, status: Types.DownloadStatus, dataset: { __typename?: 'Dataset', _id: string, name: string, description: string } } };
+export type CreateDatasetDownloadMutation = { createDatasetDownload: { _id: string, date: unknown, status: Types.DownloadStatus, dataset: { _id: string, name: string, description: string } } };
 
-export type GetDatasetDownloadsQueryVariables = Types.Exact<{
-  dataset: Types.Scalars['ID']['input'];
+export type GetDatasetDownloadsQueryVariables = Exact<{
+  dataset: string | number;
 }>;
 
 
-export type GetDatasetDownloadsQuery = { __typename?: 'Query', getDatasetDownloads: Array<{ __typename?: 'DatasetDownloadRequest', _id: string, date: any, status: Types.DownloadStatus, entryZip: string, dataset: { __typename?: 'Dataset', _id: string, name: string, description: string } }> };
+export type GetDatasetDownloadsQuery = { getDatasetDownloads: Array<{ _id: string, date: unknown, status: Types.DownloadStatus, entryZip: string, dataset: { _id: string, name: string, description: string } }> };
 
 
 export const GetDatasetsDocument = gql`
@@ -79,8 +96,16 @@ export function useGetDatasetsLazyQuery(baseOptions?: Apollo.LazyQueryHookOption
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetDatasetsQuery, GetDatasetsQueryVariables>(GetDatasetsDocument, options);
         }
+// @ts-ignore
+export function useGetDatasetsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetDatasetsQuery, GetDatasetsQueryVariables>): Apollo.UseSuspenseQueryResult<GetDatasetsQuery, GetDatasetsQueryVariables>;
+export function useGetDatasetsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetDatasetsQuery, GetDatasetsQueryVariables>): Apollo.UseSuspenseQueryResult<GetDatasetsQuery | undefined, GetDatasetsQueryVariables>;
+export function useGetDatasetsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetDatasetsQuery, GetDatasetsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetDatasetsQuery, GetDatasetsQueryVariables>(GetDatasetsDocument, options);
+        }
 export type GetDatasetsQueryHookResult = ReturnType<typeof useGetDatasetsQuery>;
 export type GetDatasetsLazyQueryHookResult = ReturnType<typeof useGetDatasetsLazyQuery>;
+export type GetDatasetsSuspenseQueryHookResult = ReturnType<typeof useGetDatasetsSuspenseQuery>;
 export type GetDatasetsQueryResult = Apollo.QueryResult<GetDatasetsQuery, GetDatasetsQueryVariables>;
 export const DatasetExistsDocument = gql`
     query datasetExists($name: String!) {
@@ -104,7 +129,7 @@ export const DatasetExistsDocument = gql`
  *   },
  * });
  */
-export function useDatasetExistsQuery(baseOptions: Apollo.QueryHookOptions<DatasetExistsQuery, DatasetExistsQueryVariables>) {
+export function useDatasetExistsQuery(baseOptions: Apollo.QueryHookOptions<DatasetExistsQuery, DatasetExistsQueryVariables> & ({ variables: DatasetExistsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<DatasetExistsQuery, DatasetExistsQueryVariables>(DatasetExistsDocument, options);
       }
@@ -112,8 +137,16 @@ export function useDatasetExistsLazyQuery(baseOptions?: Apollo.LazyQueryHookOpti
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<DatasetExistsQuery, DatasetExistsQueryVariables>(DatasetExistsDocument, options);
         }
+// @ts-ignore
+export function useDatasetExistsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<DatasetExistsQuery, DatasetExistsQueryVariables>): Apollo.UseSuspenseQueryResult<DatasetExistsQuery, DatasetExistsQueryVariables>;
+export function useDatasetExistsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DatasetExistsQuery, DatasetExistsQueryVariables>): Apollo.UseSuspenseQueryResult<DatasetExistsQuery | undefined, DatasetExistsQueryVariables>;
+export function useDatasetExistsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DatasetExistsQuery, DatasetExistsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<DatasetExistsQuery, DatasetExistsQueryVariables>(DatasetExistsDocument, options);
+        }
 export type DatasetExistsQueryHookResult = ReturnType<typeof useDatasetExistsQuery>;
 export type DatasetExistsLazyQueryHookResult = ReturnType<typeof useDatasetExistsLazyQuery>;
+export type DatasetExistsSuspenseQueryHookResult = ReturnType<typeof useDatasetExistsSuspenseQuery>;
 export type DatasetExistsQueryResult = Apollo.QueryResult<DatasetExistsQuery, DatasetExistsQueryVariables>;
 export const GetDatasetsByProjectDocument = gql`
     query getDatasetsByProject($project: ID!) {
@@ -141,7 +174,7 @@ export const GetDatasetsByProjectDocument = gql`
  *   },
  * });
  */
-export function useGetDatasetsByProjectQuery(baseOptions: Apollo.QueryHookOptions<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>) {
+export function useGetDatasetsByProjectQuery(baseOptions: Apollo.QueryHookOptions<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables> & ({ variables: GetDatasetsByProjectQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>(GetDatasetsByProjectDocument, options);
       }
@@ -149,8 +182,16 @@ export function useGetDatasetsByProjectLazyQuery(baseOptions?: Apollo.LazyQueryH
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>(GetDatasetsByProjectDocument, options);
         }
+// @ts-ignore
+export function useGetDatasetsByProjectSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>): Apollo.UseSuspenseQueryResult<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>;
+export function useGetDatasetsByProjectSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>): Apollo.UseSuspenseQueryResult<GetDatasetsByProjectQuery | undefined, GetDatasetsByProjectQueryVariables>;
+export function useGetDatasetsByProjectSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>(GetDatasetsByProjectDocument, options);
+        }
 export type GetDatasetsByProjectQueryHookResult = ReturnType<typeof useGetDatasetsByProjectQuery>;
 export type GetDatasetsByProjectLazyQueryHookResult = ReturnType<typeof useGetDatasetsByProjectLazyQuery>;
+export type GetDatasetsByProjectSuspenseQueryHookResult = ReturnType<typeof useGetDatasetsByProjectSuspenseQuery>;
 export type GetDatasetsByProjectQueryResult = Apollo.QueryResult<GetDatasetsByProjectQuery, GetDatasetsByProjectQueryVariables>;
 export const CreateDatasetDocument = gql`
     mutation createDataset($dataset: DatasetCreate!) {
@@ -259,7 +300,7 @@ export const GetDatasetDownloadsDocument = gql`
  *   },
  * });
  */
-export function useGetDatasetDownloadsQuery(baseOptions: Apollo.QueryHookOptions<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>) {
+export function useGetDatasetDownloadsQuery(baseOptions: Apollo.QueryHookOptions<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables> & ({ variables: GetDatasetDownloadsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>(GetDatasetDownloadsDocument, options);
       }
@@ -267,6 +308,14 @@ export function useGetDatasetDownloadsLazyQuery(baseOptions?: Apollo.LazyQueryHo
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>(GetDatasetDownloadsDocument, options);
         }
+// @ts-ignore
+export function useGetDatasetDownloadsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>): Apollo.UseSuspenseQueryResult<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>;
+export function useGetDatasetDownloadsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>): Apollo.UseSuspenseQueryResult<GetDatasetDownloadsQuery | undefined, GetDatasetDownloadsQueryVariables>;
+export function useGetDatasetDownloadsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>(GetDatasetDownloadsDocument, options);
+        }
 export type GetDatasetDownloadsQueryHookResult = ReturnType<typeof useGetDatasetDownloadsQuery>;
 export type GetDatasetDownloadsLazyQueryHookResult = ReturnType<typeof useGetDatasetDownloadsLazyQuery>;
+export type GetDatasetDownloadsSuspenseQueryHookResult = ReturnType<typeof useGetDatasetDownloadsSuspenseQuery>;
 export type GetDatasetDownloadsQueryResult = Apollo.QueryResult<GetDatasetDownloadsQuery, GetDatasetDownloadsQueryVariables>;

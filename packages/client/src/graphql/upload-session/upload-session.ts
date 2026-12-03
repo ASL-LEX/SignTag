@@ -1,46 +1,55 @@
 /* Generated File DO NOT EDIT. */
 /* tslint:disable */
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../graphql';
 
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type CreateUploadSessionMutationVariables = Types.Exact<{
-  dataset: Types.Scalars['ID']['input'];
+export type UploadStatus =
+  | 'ERROR'
+  | 'SUCCESS'
+  | 'WARNING';
+
+export type CreateUploadSessionMutationVariables = Exact<{
+  dataset: string | number;
 }>;
 
 
-export type CreateUploadSessionMutation = { __typename?: 'Mutation', createUploadSession: { __typename?: 'UploadSession', _id: string, dataset: string, created: any } };
+export type CreateUploadSessionMutation = { createUploadSession: { _id: string, dataset: string, created: unknown } };
 
-export type GetCsvUploadUrlQueryVariables = Types.Exact<{
-  session: Types.Scalars['ID']['input'];
+export type GetCsvUploadUrlQueryVariables = Exact<{
+  session: string | number;
 }>;
 
 
-export type GetCsvUploadUrlQuery = { __typename?: 'Query', getCSVUploadURL: string };
+export type GetCsvUploadUrlQuery = { getCSVUploadURL: string };
 
-export type ValidateCsvQueryVariables = Types.Exact<{
-  session: Types.Scalars['ID']['input'];
+export type ValidateCsvQueryVariables = Exact<{
+  session: string | number;
 }>;
 
 
-export type ValidateCsvQuery = { __typename?: 'Query', validateCSV: { __typename?: 'UploadResult', status: Types.UploadStatus, message?: string | null } };
+export type ValidateCsvQuery = { validateCSV: { status: Types.UploadStatus, message: string | null } };
 
-export type GetEntryUploadUrlQueryVariables = Types.Exact<{
-  session: Types.Scalars['ID']['input'];
-  filename: Types.Scalars['String']['input'];
-  contentType: Types.Scalars['String']['input'];
+export type GetEntryUploadUrlQueryVariables = Exact<{
+  session: string | number;
+  filename: string;
+  contentType: string;
 }>;
 
 
-export type GetEntryUploadUrlQuery = { __typename?: 'Query', getEntryUploadURL: string };
+export type GetEntryUploadUrlQuery = { getEntryUploadURL: string };
 
-export type CompleteUploadSessionMutationVariables = Types.Exact<{
-  session: Types.Scalars['ID']['input'];
+export type CompleteUploadSessionMutationVariables = Exact<{
+  session: string | number;
 }>;
 
 
-export type CompleteUploadSessionMutation = { __typename?: 'Mutation', completeUploadSession: { __typename?: 'UploadResult', status: Types.UploadStatus, message?: string | null } };
+export type CompleteUploadSessionMutation = { completeUploadSession: { status: Types.UploadStatus, message: string | null } };
 
 
 export const CreateUploadSessionDocument = gql`
@@ -100,7 +109,7 @@ export const GetCsvUploadUrlDocument = gql`
  *   },
  * });
  */
-export function useGetCsvUploadUrlQuery(baseOptions: Apollo.QueryHookOptions<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>) {
+export function useGetCsvUploadUrlQuery(baseOptions: Apollo.QueryHookOptions<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables> & ({ variables: GetCsvUploadUrlQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>(GetCsvUploadUrlDocument, options);
       }
@@ -108,8 +117,16 @@ export function useGetCsvUploadUrlLazyQuery(baseOptions?: Apollo.LazyQueryHookOp
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>(GetCsvUploadUrlDocument, options);
         }
+// @ts-ignore
+export function useGetCsvUploadUrlSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>): Apollo.UseSuspenseQueryResult<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>;
+export function useGetCsvUploadUrlSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>): Apollo.UseSuspenseQueryResult<GetCsvUploadUrlQuery | undefined, GetCsvUploadUrlQueryVariables>;
+export function useGetCsvUploadUrlSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>(GetCsvUploadUrlDocument, options);
+        }
 export type GetCsvUploadUrlQueryHookResult = ReturnType<typeof useGetCsvUploadUrlQuery>;
 export type GetCsvUploadUrlLazyQueryHookResult = ReturnType<typeof useGetCsvUploadUrlLazyQuery>;
+export type GetCsvUploadUrlSuspenseQueryHookResult = ReturnType<typeof useGetCsvUploadUrlSuspenseQuery>;
 export type GetCsvUploadUrlQueryResult = Apollo.QueryResult<GetCsvUploadUrlQuery, GetCsvUploadUrlQueryVariables>;
 export const ValidateCsvDocument = gql`
     query validateCSV($session: ID!) {
@@ -136,7 +153,7 @@ export const ValidateCsvDocument = gql`
  *   },
  * });
  */
-export function useValidateCsvQuery(baseOptions: Apollo.QueryHookOptions<ValidateCsvQuery, ValidateCsvQueryVariables>) {
+export function useValidateCsvQuery(baseOptions: Apollo.QueryHookOptions<ValidateCsvQuery, ValidateCsvQueryVariables> & ({ variables: ValidateCsvQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<ValidateCsvQuery, ValidateCsvQueryVariables>(ValidateCsvDocument, options);
       }
@@ -144,8 +161,16 @@ export function useValidateCsvLazyQuery(baseOptions?: Apollo.LazyQueryHookOption
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<ValidateCsvQuery, ValidateCsvQueryVariables>(ValidateCsvDocument, options);
         }
+// @ts-ignore
+export function useValidateCsvSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<ValidateCsvQuery, ValidateCsvQueryVariables>): Apollo.UseSuspenseQueryResult<ValidateCsvQuery, ValidateCsvQueryVariables>;
+export function useValidateCsvSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ValidateCsvQuery, ValidateCsvQueryVariables>): Apollo.UseSuspenseQueryResult<ValidateCsvQuery | undefined, ValidateCsvQueryVariables>;
+export function useValidateCsvSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ValidateCsvQuery, ValidateCsvQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<ValidateCsvQuery, ValidateCsvQueryVariables>(ValidateCsvDocument, options);
+        }
 export type ValidateCsvQueryHookResult = ReturnType<typeof useValidateCsvQuery>;
 export type ValidateCsvLazyQueryHookResult = ReturnType<typeof useValidateCsvLazyQuery>;
+export type ValidateCsvSuspenseQueryHookResult = ReturnType<typeof useValidateCsvSuspenseQuery>;
 export type ValidateCsvQueryResult = Apollo.QueryResult<ValidateCsvQuery, ValidateCsvQueryVariables>;
 export const GetEntryUploadUrlDocument = gql`
     query getEntryUploadURL($session: ID!, $filename: String!, $contentType: String!) {
@@ -175,7 +200,7 @@ export const GetEntryUploadUrlDocument = gql`
  *   },
  * });
  */
-export function useGetEntryUploadUrlQuery(baseOptions: Apollo.QueryHookOptions<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>) {
+export function useGetEntryUploadUrlQuery(baseOptions: Apollo.QueryHookOptions<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables> & ({ variables: GetEntryUploadUrlQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>(GetEntryUploadUrlDocument, options);
       }
@@ -183,8 +208,16 @@ export function useGetEntryUploadUrlLazyQuery(baseOptions?: Apollo.LazyQueryHook
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>(GetEntryUploadUrlDocument, options);
         }
+// @ts-ignore
+export function useGetEntryUploadUrlSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>): Apollo.UseSuspenseQueryResult<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>;
+export function useGetEntryUploadUrlSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>): Apollo.UseSuspenseQueryResult<GetEntryUploadUrlQuery | undefined, GetEntryUploadUrlQueryVariables>;
+export function useGetEntryUploadUrlSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>(GetEntryUploadUrlDocument, options);
+        }
 export type GetEntryUploadUrlQueryHookResult = ReturnType<typeof useGetEntryUploadUrlQuery>;
 export type GetEntryUploadUrlLazyQueryHookResult = ReturnType<typeof useGetEntryUploadUrlLazyQuery>;
+export type GetEntryUploadUrlSuspenseQueryHookResult = ReturnType<typeof useGetEntryUploadUrlSuspenseQuery>;
 export type GetEntryUploadUrlQueryResult = Apollo.QueryResult<GetEntryUploadUrlQuery, GetEntryUploadUrlQueryVariables>;
 export const CompleteUploadSessionDocument = gql`
     mutation completeUploadSession($session: ID!) {

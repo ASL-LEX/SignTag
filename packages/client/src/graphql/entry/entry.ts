@@ -1,39 +1,43 @@
 /* Generated File DO NOT EDIT. */
 /* tslint:disable */
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../graphql';
 
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type EntryForDatasetQueryVariables = Types.Exact<{
-  dataset: Types.Scalars['ID']['input'];
-  page?: Types.InputMaybe<Types.Scalars['Int']['input']>;
-  pageSize?: Types.InputMaybe<Types.Scalars['Int']['input']>;
+export type EntryForDatasetQueryVariables = Exact<{
+  dataset: string | number;
+  page?: number | null | undefined;
+  pageSize?: number | null | undefined;
 }>;
 
 
-export type EntryForDatasetQuery = { __typename?: 'Query', entryForDataset: Array<{ __typename?: 'Entry', _id: string, organization: string, entryID: string, contentType: string, dataset: string, creator: string, dateCreated: any, meta?: any | null, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }> };
+export type EntryForDatasetQuery = { entryForDataset: Array<{ _id: string, organization: string, entryID: string, contentType: string, dataset: string, creator: string, dateCreated: unknown, meta: unknown, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }> };
 
-export type CountEntryForDatasetQueryVariables = Types.Exact<{
-  dataset: Types.Scalars['ID']['input'];
+export type CountEntryForDatasetQueryVariables = Exact<{
+  dataset: string | number;
 }>;
 
 
-export type CountEntryForDatasetQuery = { __typename?: 'Query', countEntryForDataset: number };
+export type CountEntryForDatasetQuery = { countEntryForDataset: number };
 
-export type EntryFromIdQueryVariables = Types.Exact<{
-  entry: Types.Scalars['ID']['input'];
+export type EntryFromIdQueryVariables = Exact<{
+  entry: string | number;
 }>;
 
 
-export type EntryFromIdQuery = { __typename?: 'Query', entryFromID: { __typename?: 'Entry', _id: string, organization: string, entryID: string, contentType: string, dataset: string, creator: string, dateCreated: any, meta?: any | null, signedUrl: string, signedUrlExpiration: number, isTraining: boolean } };
+export type EntryFromIdQuery = { entryFromID: { _id: string, organization: string, entryID: string, contentType: string, dataset: string, creator: string, dateCreated: unknown, meta: unknown, signedUrl: string, signedUrlExpiration: number, isTraining: boolean } };
 
-export type DeleteEntryMutationVariables = Types.Exact<{
-  entry: Types.Scalars['ID']['input'];
+export type DeleteEntryMutationVariables = Exact<{
+  entry: string | number;
 }>;
 
 
-export type DeleteEntryMutation = { __typename?: 'Mutation', deleteEntry: boolean };
+export type DeleteEntryMutation = { deleteEntry: boolean };
 
 
 export const EntryForDatasetDocument = gql`
@@ -72,7 +76,7 @@ export const EntryForDatasetDocument = gql`
  *   },
  * });
  */
-export function useEntryForDatasetQuery(baseOptions: Apollo.QueryHookOptions<EntryForDatasetQuery, EntryForDatasetQueryVariables>) {
+export function useEntryForDatasetQuery(baseOptions: Apollo.QueryHookOptions<EntryForDatasetQuery, EntryForDatasetQueryVariables> & ({ variables: EntryForDatasetQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<EntryForDatasetQuery, EntryForDatasetQueryVariables>(EntryForDatasetDocument, options);
       }
@@ -80,8 +84,16 @@ export function useEntryForDatasetLazyQuery(baseOptions?: Apollo.LazyQueryHookOp
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<EntryForDatasetQuery, EntryForDatasetQueryVariables>(EntryForDatasetDocument, options);
         }
+// @ts-ignore
+export function useEntryForDatasetSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<EntryForDatasetQuery, EntryForDatasetQueryVariables>): Apollo.UseSuspenseQueryResult<EntryForDatasetQuery, EntryForDatasetQueryVariables>;
+export function useEntryForDatasetSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<EntryForDatasetQuery, EntryForDatasetQueryVariables>): Apollo.UseSuspenseQueryResult<EntryForDatasetQuery | undefined, EntryForDatasetQueryVariables>;
+export function useEntryForDatasetSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<EntryForDatasetQuery, EntryForDatasetQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<EntryForDatasetQuery, EntryForDatasetQueryVariables>(EntryForDatasetDocument, options);
+        }
 export type EntryForDatasetQueryHookResult = ReturnType<typeof useEntryForDatasetQuery>;
 export type EntryForDatasetLazyQueryHookResult = ReturnType<typeof useEntryForDatasetLazyQuery>;
+export type EntryForDatasetSuspenseQueryHookResult = ReturnType<typeof useEntryForDatasetSuspenseQuery>;
 export type EntryForDatasetQueryResult = Apollo.QueryResult<EntryForDatasetQuery, EntryForDatasetQueryVariables>;
 export const CountEntryForDatasetDocument = gql`
     query countEntryForDataset($dataset: ID!) {
@@ -105,7 +117,7 @@ export const CountEntryForDatasetDocument = gql`
  *   },
  * });
  */
-export function useCountEntryForDatasetQuery(baseOptions: Apollo.QueryHookOptions<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>) {
+export function useCountEntryForDatasetQuery(baseOptions: Apollo.QueryHookOptions<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables> & ({ variables: CountEntryForDatasetQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>(CountEntryForDatasetDocument, options);
       }
@@ -113,8 +125,16 @@ export function useCountEntryForDatasetLazyQuery(baseOptions?: Apollo.LazyQueryH
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>(CountEntryForDatasetDocument, options);
         }
+// @ts-ignore
+export function useCountEntryForDatasetSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>): Apollo.UseSuspenseQueryResult<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>;
+export function useCountEntryForDatasetSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>): Apollo.UseSuspenseQueryResult<CountEntryForDatasetQuery | undefined, CountEntryForDatasetQueryVariables>;
+export function useCountEntryForDatasetSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>(CountEntryForDatasetDocument, options);
+        }
 export type CountEntryForDatasetQueryHookResult = ReturnType<typeof useCountEntryForDatasetQuery>;
 export type CountEntryForDatasetLazyQueryHookResult = ReturnType<typeof useCountEntryForDatasetLazyQuery>;
+export type CountEntryForDatasetSuspenseQueryHookResult = ReturnType<typeof useCountEntryForDatasetSuspenseQuery>;
 export type CountEntryForDatasetQueryResult = Apollo.QueryResult<CountEntryForDatasetQuery, CountEntryForDatasetQueryVariables>;
 export const EntryFromIdDocument = gql`
     query entryFromID($entry: ID!) {
@@ -150,7 +170,7 @@ export const EntryFromIdDocument = gql`
  *   },
  * });
  */
-export function useEntryFromIdQuery(baseOptions: Apollo.QueryHookOptions<EntryFromIdQuery, EntryFromIdQueryVariables>) {
+export function useEntryFromIdQuery(baseOptions: Apollo.QueryHookOptions<EntryFromIdQuery, EntryFromIdQueryVariables> & ({ variables: EntryFromIdQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<EntryFromIdQuery, EntryFromIdQueryVariables>(EntryFromIdDocument, options);
       }
@@ -158,8 +178,16 @@ export function useEntryFromIdLazyQuery(baseOptions?: Apollo.LazyQueryHookOption
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<EntryFromIdQuery, EntryFromIdQueryVariables>(EntryFromIdDocument, options);
         }
+// @ts-ignore
+export function useEntryFromIdSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<EntryFromIdQuery, EntryFromIdQueryVariables>): Apollo.UseSuspenseQueryResult<EntryFromIdQuery, EntryFromIdQueryVariables>;
+export function useEntryFromIdSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<EntryFromIdQuery, EntryFromIdQueryVariables>): Apollo.UseSuspenseQueryResult<EntryFromIdQuery | undefined, EntryFromIdQueryVariables>;
+export function useEntryFromIdSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<EntryFromIdQuery, EntryFromIdQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<EntryFromIdQuery, EntryFromIdQueryVariables>(EntryFromIdDocument, options);
+        }
 export type EntryFromIdQueryHookResult = ReturnType<typeof useEntryFromIdQuery>;
 export type EntryFromIdLazyQueryHookResult = ReturnType<typeof useEntryFromIdLazyQuery>;
+export type EntryFromIdSuspenseQueryHookResult = ReturnType<typeof useEntryFromIdSuspenseQuery>;
 export type EntryFromIdQueryResult = Apollo.QueryResult<EntryFromIdQuery, EntryFromIdQueryVariables>;
 export const DeleteEntryDocument = gql`
     mutation deleteEntry($entry: ID!) {

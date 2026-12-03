@@ -1,53 +1,83 @@
 /* Generated File DO NOT EDIT. */
 /* tslint:disable */
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../graphql';
 
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type FindStudiesQueryVariables = Types.Exact<{
-  project: Types.Scalars['ID']['input'];
+export type CreateStudyDownloadRequest = {
+  study: string | number;
+};
+
+export type StudyConfigInput = {
+  disableClear?: boolean | null | undefined;
+  disableSameUserEntryTagging?: boolean | null | undefined;
+  showPriorCue?: boolean | null | undefined;
+  sortByEntryID?: boolean | null | undefined;
+};
+
+export type StudyCreate = {
+  description: string;
+  instructions: string;
+  name: string;
+  project: string | number;
+  studyConfig?: StudyConfigInput | null | undefined;
+  tagSchema: TagSchemaInput;
+  tagsPerEntry: number;
+};
+
+export type TagSchemaInput = {
+  dataSchema: unknown;
+  uiSchema: unknown;
+};
+
+export type FindStudiesQueryVariables = Exact<{
+  project: string | number;
 }>;
 
 
-export type FindStudiesQuery = { __typename?: 'Query', findStudies: Array<{ __typename?: 'Study', _id: string, name: string, description: string, instructions: string, project: string, tagsPerEntry: number, tagSchema: { __typename?: 'TagSchema', dataSchema: any, uiSchema: any }, studyConfig?: { __typename?: 'StudyConfig', disableSameUserEntryTagging?: boolean | null, sortByEntryID?: boolean | null, disableClear?: boolean | null, showPriorCue?: boolean | null } | null }> };
+export type FindStudiesQuery = { findStudies: Array<{ _id: string, name: string, description: string, instructions: string, project: string, tagsPerEntry: number, tagSchema: { dataSchema: unknown, uiSchema: unknown }, studyConfig: { disableSameUserEntryTagging: boolean | null, sortByEntryID: boolean | null, disableClear: boolean | null, showPriorCue: boolean | null } | null }> };
 
-export type DeleteStudyMutationVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
+export type DeleteStudyMutationVariables = Exact<{
+  study: string | number;
 }>;
 
 
-export type DeleteStudyMutation = { __typename?: 'Mutation', deleteStudy: boolean };
+export type DeleteStudyMutation = { deleteStudy: boolean };
 
-export type CreateStudyMutationVariables = Types.Exact<{
+export type CreateStudyMutationVariables = Exact<{
   study: Types.StudyCreate;
 }>;
 
 
-export type CreateStudyMutation = { __typename?: 'Mutation', createStudy: { __typename?: 'Study', _id: string, name: string, description: string, instructions: string, project: string, tagsPerEntry: number, tagSchema: { __typename?: 'TagSchema', dataSchema: any, uiSchema: any } } };
+export type CreateStudyMutation = { createStudy: { _id: string, name: string, description: string, instructions: string, project: string, tagsPerEntry: number, tagSchema: { dataSchema: unknown, uiSchema: unknown } } };
 
-export type StudyExistsQueryVariables = Types.Exact<{
-  name: Types.Scalars['String']['input'];
-  project: Types.Scalars['ID']['input'];
+export type StudyExistsQueryVariables = Exact<{
+  name: string;
+  project: string | number;
 }>;
 
 
-export type StudyExistsQuery = { __typename?: 'Query', studyExists: boolean };
+export type StudyExistsQuery = { studyExists: boolean };
 
-export type GetStudyDownloadsQueryVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
+export type GetStudyDownloadsQueryVariables = Exact<{
+  study: string | number;
 }>;
 
 
-export type GetStudyDownloadsQuery = { __typename?: 'Query', getStudyDownloads: Array<{ __typename?: 'StudyDownloadRequest', _id: string, date: any, status: string, entryZip: string, tagCSV: string, taggedEntries: string, userCSV?: string | null, study: { __typename?: 'Study', _id: string, name: string, description: string, instructions: string, project: string, tagsPerEntry: number, tagSchema: { __typename?: 'TagSchema', dataSchema: any, uiSchema: any } } }> };
+export type GetStudyDownloadsQuery = { getStudyDownloads: Array<{ _id: string, date: unknown, status: string, entryZip: string, tagCSV: string, taggedEntries: string, userCSV: string | null, study: { _id: string, name: string, description: string, instructions: string, project: string, tagsPerEntry: number, tagSchema: { dataSchema: unknown, uiSchema: unknown } } }> };
 
-export type CreateStudyDownloadMutationVariables = Types.Exact<{
+export type CreateStudyDownloadMutationVariables = Exact<{
   downloadRequest: Types.CreateStudyDownloadRequest;
-  textOnly: Types.Scalars['Boolean']['input'];
+  textOnly: boolean;
 }>;
 
 
-export type CreateStudyDownloadMutation = { __typename?: 'Mutation', createStudyDownload: { __typename?: 'StudyDownloadRequest', _id: string, status: string, date: any } };
+export type CreateStudyDownloadMutation = { createStudyDownload: { _id: string, status: string, date: unknown } };
 
 
 export const FindStudiesDocument = gql`
@@ -89,7 +119,7 @@ export const FindStudiesDocument = gql`
  *   },
  * });
  */
-export function useFindStudiesQuery(baseOptions: Apollo.QueryHookOptions<FindStudiesQuery, FindStudiesQueryVariables>) {
+export function useFindStudiesQuery(baseOptions: Apollo.QueryHookOptions<FindStudiesQuery, FindStudiesQueryVariables> & ({ variables: FindStudiesQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<FindStudiesQuery, FindStudiesQueryVariables>(FindStudiesDocument, options);
       }
@@ -97,8 +127,16 @@ export function useFindStudiesLazyQuery(baseOptions?: Apollo.LazyQueryHookOption
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<FindStudiesQuery, FindStudiesQueryVariables>(FindStudiesDocument, options);
         }
+// @ts-ignore
+export function useFindStudiesSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<FindStudiesQuery, FindStudiesQueryVariables>): Apollo.UseSuspenseQueryResult<FindStudiesQuery, FindStudiesQueryVariables>;
+export function useFindStudiesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindStudiesQuery, FindStudiesQueryVariables>): Apollo.UseSuspenseQueryResult<FindStudiesQuery | undefined, FindStudiesQueryVariables>;
+export function useFindStudiesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindStudiesQuery, FindStudiesQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FindStudiesQuery, FindStudiesQueryVariables>(FindStudiesDocument, options);
+        }
 export type FindStudiesQueryHookResult = ReturnType<typeof useFindStudiesQuery>;
 export type FindStudiesLazyQueryHookResult = ReturnType<typeof useFindStudiesLazyQuery>;
+export type FindStudiesSuspenseQueryHookResult = ReturnType<typeof useFindStudiesSuspenseQuery>;
 export type FindStudiesQueryResult = Apollo.QueryResult<FindStudiesQuery, FindStudiesQueryVariables>;
 export const DeleteStudyDocument = gql`
     mutation deleteStudy($study: ID!) {
@@ -196,7 +234,7 @@ export const StudyExistsDocument = gql`
  *   },
  * });
  */
-export function useStudyExistsQuery(baseOptions: Apollo.QueryHookOptions<StudyExistsQuery, StudyExistsQueryVariables>) {
+export function useStudyExistsQuery(baseOptions: Apollo.QueryHookOptions<StudyExistsQuery, StudyExistsQueryVariables> & ({ variables: StudyExistsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<StudyExistsQuery, StudyExistsQueryVariables>(StudyExistsDocument, options);
       }
@@ -204,8 +242,16 @@ export function useStudyExistsLazyQuery(baseOptions?: Apollo.LazyQueryHookOption
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<StudyExistsQuery, StudyExistsQueryVariables>(StudyExistsDocument, options);
         }
+// @ts-ignore
+export function useStudyExistsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<StudyExistsQuery, StudyExistsQueryVariables>): Apollo.UseSuspenseQueryResult<StudyExistsQuery, StudyExistsQueryVariables>;
+export function useStudyExistsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<StudyExistsQuery, StudyExistsQueryVariables>): Apollo.UseSuspenseQueryResult<StudyExistsQuery | undefined, StudyExistsQueryVariables>;
+export function useStudyExistsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<StudyExistsQuery, StudyExistsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<StudyExistsQuery, StudyExistsQueryVariables>(StudyExistsDocument, options);
+        }
 export type StudyExistsQueryHookResult = ReturnType<typeof useStudyExistsQuery>;
 export type StudyExistsLazyQueryHookResult = ReturnType<typeof useStudyExistsLazyQuery>;
+export type StudyExistsSuspenseQueryHookResult = ReturnType<typeof useStudyExistsSuspenseQuery>;
 export type StudyExistsQueryResult = Apollo.QueryResult<StudyExistsQuery, StudyExistsQueryVariables>;
 export const GetStudyDownloadsDocument = gql`
     query getStudyDownloads($study: ID!) {
@@ -249,7 +295,7 @@ export const GetStudyDownloadsDocument = gql`
  *   },
  * });
  */
-export function useGetStudyDownloadsQuery(baseOptions: Apollo.QueryHookOptions<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>) {
+export function useGetStudyDownloadsQuery(baseOptions: Apollo.QueryHookOptions<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables> & ({ variables: GetStudyDownloadsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>(GetStudyDownloadsDocument, options);
       }
@@ -257,8 +303,16 @@ export function useGetStudyDownloadsLazyQuery(baseOptions?: Apollo.LazyQueryHook
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>(GetStudyDownloadsDocument, options);
         }
+// @ts-ignore
+export function useGetStudyDownloadsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>): Apollo.UseSuspenseQueryResult<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>;
+export function useGetStudyDownloadsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>): Apollo.UseSuspenseQueryResult<GetStudyDownloadsQuery | undefined, GetStudyDownloadsQueryVariables>;
+export function useGetStudyDownloadsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>(GetStudyDownloadsDocument, options);
+        }
 export type GetStudyDownloadsQueryHookResult = ReturnType<typeof useGetStudyDownloadsQuery>;
 export type GetStudyDownloadsLazyQueryHookResult = ReturnType<typeof useGetStudyDownloadsLazyQuery>;
+export type GetStudyDownloadsSuspenseQueryHookResult = ReturnType<typeof useGetStudyDownloadsSuspenseQuery>;
 export type GetStudyDownloadsQueryResult = Apollo.QueryResult<GetStudyDownloadsQuery, GetStudyDownloadsQueryVariables>;
 export const CreateStudyDownloadDocument = gql`
     mutation createStudyDownload($downloadRequest: CreateStudyDownloadRequest!, $textOnly: Boolean!) {
