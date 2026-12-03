@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useStudy } from '../../context/Study.context';
 import { TagProvider, useTag } from '../../context/Tag.context';
 import { useTranslation } from 'react-i18next';
+import { Study } from '../../graphql/graphql';
+import { useCountTagsByUserForStudyQuery } from '../../graphql/tag/tag';
 
 const ContributeLandingInternal: React.FC = () => {
   const navigate = useNavigate();
@@ -37,6 +39,7 @@ const ContributeLandingInternal: React.FC = () => {
               <Typography variant="body2">
                 {t('common.instruction')}: {study.instructions}
               </Typography>
+              {study && !training && <TagCount study={study} />}
             </Stack>
           </Box>
           <Button variant="outlined" onClick={enterTagging} disabled={tag == undefined}>
@@ -47,6 +50,22 @@ const ContributeLandingInternal: React.FC = () => {
     </>
   );
 };
+
+const TagCount: React.FC<{ study: Study }> = ({ study }) => {
+  const count = useCountTagsByUserForStudyQuery({
+    variables: {
+      study: study._id
+    }
+  });
+
+  console.log(count);
+
+  return (
+    <Typography variant="body2">
+      Number of Tags Completed: {count.data?.countTagsByUserForStudy}
+    </Typography>
+  );
+}
 
 export const ContributeLanding: React.FC = () => {
   return (
