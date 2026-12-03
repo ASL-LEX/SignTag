@@ -61,12 +61,8 @@ const TagCount: React.FC<{ study: Study }> = ({ study }) => {
 
   console.log(count);
 
-  return (
-    <Typography variant="body2">
-      Number of Tags Completed: {count.data?.countTagsByUserForStudy}
-    </Typography>
-  );
-}
+  return <Typography variant="body2">Number of Tags Completed: {count.data?.countTagsByUserForStudy}</Typography>;
+};
 
 export const ContributeLanding: React.FC = () => {
   return (
