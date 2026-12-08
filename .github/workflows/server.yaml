@@ -96,6 +96,7 @@ jobs:
         uses: 'google-github-actions/deploy-appengine@v2'
         with:
           working_directory: 'packages/server'
+          deliverables: 'app.staging.yaml'
           env_vars: |-
             MONGO_URI=${{ secrets.STAGING_MONGO_URI }}
             CASBIN_MONGO_URI=${{ secrets.STAGING_CASBIN_MONGO_URI }}
@@ -133,6 +134,7 @@ jobs:
         uses: 'google-github-actions/deploy-appengine@v2'
         with:
           working_directory: 'packages/server'
+          deliverables: 'app.eu.yaml'
           env_vars: |-
             MONGO_URI=${{ secrets.PROD_EU_MONGO_URI }}
             CASBIN_MONGO_URI=${{ secrets.PROD_EU_CASBIN_MONGO_URI }}
@@ -170,6 +172,7 @@ jobs:
         uses: 'google-github-actions/deploy-appengine@v2'
         with:
           working_directory: 'packages/server'
+          deliverables: 'app.us.yaml'
           env_vars: |-
             MONGO_URI=${{ secrets.PROD_US_MONGO_URI }}
             CASBIN_MONGO_URI=${{ secrets.PROD_US_CASBIN_MONGO_URI }}
