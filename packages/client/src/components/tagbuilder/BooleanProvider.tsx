@@ -5,6 +5,7 @@ export const BooleanProvider: React.FC<TagFieldProviderProps> = (props) => {
   const produceDataSchema = (data: any) => {
     return {
       [data.fieldName]: {
+        title: data.fieldName,
         type: 'boolean',
         description: data.description
       }

@@ -26,6 +26,7 @@ export const SliderProvider: React.FC<TagFieldProviderProps> = (props) => {
   const produceDataSchema = (data: any) => {
     return {
       [data.fieldName]: {
+        title: data.fieldName,
         type: 'number',
         description: data.description,
         minimum: data.minimum,
