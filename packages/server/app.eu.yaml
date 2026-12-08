@@ -1,0 +1,10 @@
+runtime: nodejs24
+service: default
+
+basic_scaling:
+  max_instances: 2
+  idle_timeout: 5m
+
+vpc_access_connector:
+  name: projects/signlab-eu-prod/locations/europe-west1/connectors/signtag-backend
+  egress_setting: all-traffic
