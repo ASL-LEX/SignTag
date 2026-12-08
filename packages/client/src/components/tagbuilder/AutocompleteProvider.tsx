@@ -19,6 +19,7 @@ export const AutocompleteProvider: React.FC<TagFieldProviderProps> = (props) => 
   const produceDataSchema = (data: any) => {
     return {
       [data.fieldName]: {
+        title: data.fieldName,
         type: 'string',
         description: data.description,
         enum: [...data.userOptions]

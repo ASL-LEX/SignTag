@@ -34,6 +34,7 @@ export const TagFormPreviewDialog: React.FC<DialogProps> = (props: DialogProps) 
                 schema={props.schema.dataSchema}
                 uischema={props.schema.uiSchema}
                 renderers={renderers}
+                i18n={{ locale: 'es' }}
               />
             </Box>
           </Container>

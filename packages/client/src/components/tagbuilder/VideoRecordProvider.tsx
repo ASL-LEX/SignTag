@@ -56,6 +56,7 @@ export const VideoRecordProvider: React.FC<TagFieldProviderProps> = (props) => {
   const produceDataSchema = (data: any) => {
     return {
       [data.fieldName]: {
+        title: data.fieldName,
         type: 'array',
         description: data.description,
         items: {
