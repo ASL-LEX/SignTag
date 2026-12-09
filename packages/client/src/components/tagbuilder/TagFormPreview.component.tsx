@@ -31,8 +31,8 @@ export const TagFormPreviewDialog: React.FC<DialogProps> = (props: DialogProps) 
               <JsonForms
                 data={data}
                 onChange={(event) => setData(event.data)}
-                schema={props.schema.dataSchema}
-                uischema={props.schema.uiSchema}
+                schema={props.schema.dataSchema as any}
+                uischema={props.schema.uiSchema as any}
                 renderers={renderers}
               />
             </Box>

@@ -206,6 +206,7 @@
     "noTagsRemaining": "No hay más preguntas en este estudio",
     "startRecording": "Grabar video",
     "stopRecording": "Dejar de grabar video",
-    "videoRequiredOptional": "Mínimo: {{ minimum }}, Máximo: {{ max }}"
+    "videoRequiredOptional": "Mínimo: {{ minimum }}, Máximo: {{ max }}",
+    "numberOfTagsCompleted": "Número de ítems completados"
   }
 }

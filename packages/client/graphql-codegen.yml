@@ -20,5 +20,7 @@ generates:
           content: '/* Generated File DO NOT EDIT. */'
       - add:
           content: '/* tslint:disable */'
+      - add:
+          content: '//@ts-nocheck'
       - typescript-operations
       - typescript-react-apollo

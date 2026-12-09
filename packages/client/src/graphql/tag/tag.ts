@@ -1,107 +1,143 @@
 /* Generated File DO NOT EDIT. */
 /* tslint:disable */
+//@ts-nocheck
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../graphql';
 
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type CreateTagsMutationVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  entries: Array<Types.Scalars['ID']['input']> | Types.Scalars['ID']['input'];
+export type TagFieldType =
+  | 'ASL_LEX'
+  | 'AUTOCOMPLETE'
+  | 'BOOLEAN'
+  | 'EMBEDDED'
+  | 'FREE_TEXT'
+  | 'NUMERIC'
+  | 'SLIDER'
+  | 'VIDEO_RECORD';
+
+export type CreateTagsMutationVariables = Exact<{
+  study: string | number;
+  entries: Array<string | number> | string | number;
 }>;
 
 
-export type CreateTagsMutation = { __typename?: 'Mutation', createTags: Array<{ __typename?: 'Tag', _id: string }> };
+export type CreateTagsMutation = { createTags: Array<{ _id: string }> };
 
-export type CreateTrainingSetMutationVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  entries: Array<Types.Scalars['ID']['input']> | Types.Scalars['ID']['input'];
+export type CreateTrainingSetMutationVariables = Exact<{
+  study: string | number;
+  entries: Array<string | number> | string | number;
 }>;
 
 
-export type CreateTrainingSetMutation = { __typename?: 'Mutation', createTrainingSet: boolean };
+export type CreateTrainingSetMutation = { createTrainingSet: boolean };
 
-export type SetEntryEnabledMutationVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  entry: Types.Scalars['ID']['input'];
-  enabled: Types.Scalars['Boolean']['input'];
+export type SetEntryEnabledMutationVariables = Exact<{
+  study: string | number;
+  entry: string | number;
+  enabled: boolean;
 }>;
 
 
-export type SetEntryEnabledMutation = { __typename?: 'Mutation', setEntryEnabled: boolean };
+export type SetEntryEnabledMutation = { setEntryEnabled: boolean };
 
-export type RemoveTagMutationVariables = Types.Exact<{
-  tag: Types.Scalars['ID']['input'];
+export type RemoveTagMutationVariables = Exact<{
+  tag: string | number;
 }>;
 
 
-export type RemoveTagMutation = { __typename?: 'Mutation', removeTag: boolean };
+export type RemoveTagMutation = { removeTag: boolean };
 
-export type IsEntryEnabledQueryVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  entry: Types.Scalars['ID']['input'];
+export type IsEntryEnabledQueryVariables = Exact<{
+  study: string | number;
+  entry: string | number;
 }>;
 
 
-export type IsEntryEnabledQuery = { __typename?: 'Query', isEntryEnabled: boolean };
+export type IsEntryEnabledQuery = { isEntryEnabled: boolean };
 
-export type AssignTagMutationVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
+export type AssignTagMutationVariables = Exact<{
+  study: string | number;
 }>;
 
 
-export type AssignTagMutation = { __typename?: 'Mutation', assignTag?: { __typename?: 'Tag', _id: string, entry: { __typename?: 'Entry', _id: string, organization: string, entryID: string, contentType: string, dataset: string, creator: string, dateCreated: any, meta?: any | null, signedUrl: string, signedUrlExpiration: number, isTraining: boolean, signlabRecording?: { __typename?: 'SignLabRecorded', tag: { __typename?: 'Tag', _id: string, entry: { __typename?: 'Entry', _id: string, organization: string, entryID: string, contentType: string, dataset: string, creator: string, dateCreated: any, meta?: any | null, signedUrl: string, signedUrlExpiration: number, isTraining: boolean } } } | null } } | null };
+export type AssignTagMutation = { assignTag: { _id: string, entry: { _id: string, organization: string, entryID: string, contentType: string, dataset: string, creator: string, dateCreated: unknown, meta: unknown, signedUrl: string, signedUrlExpiration: number, isTraining: boolean, signlabRecording: { tag: { _id: string, entry: { _id: string, organization: string, entryID: string, contentType: string, dataset: string, creator: string, dateCreated: unknown, meta: unknown, signedUrl: string, signedUrlExpiration: number, isTraining: boolean } } } | null } } | null };
 
-export type CompleteTagMutationVariables = Types.Exact<{
-  tag: Types.Scalars['ID']['input'];
-  data: Types.Scalars['JSON']['input'];
+export type CompleteTagMutationVariables = Exact<{
+  tag: string | number;
+  data: unknown;
 }>;
 
 
-export type CompleteTagMutation = { __typename?: 'Mutation', completeTag: boolean };
+export type CompleteTagMutation = { completeTag: boolean };
 
-export type SaveVideoFieldMutationVariables = Types.Exact<{
-  tag: Types.Scalars['ID']['input'];
-  field: Types.Scalars['String']['input'];
-  index: Types.Scalars['Int']['input'];
+export type SaveVideoFieldMutationVariables = Exact<{
+  tag: string | number;
+  field: string;
+  index: number;
 }>;
 
 
-export type SaveVideoFieldMutation = { __typename?: 'Mutation', saveVideoField: { __typename?: 'VideoFieldIntermediate', _id: string, uploadURL: string } };
+export type SaveVideoFieldMutation = { saveVideoField: { _id: string, uploadURL: string } };
 
-export type GetTagsQueryVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  page?: Types.InputMaybe<Types.Scalars['Int']['input']>;
-  pageSize?: Types.InputMaybe<Types.Scalars['Int']['input']>;
+export type GetTagsQueryVariables = Exact<{
+  study: string | number;
+  page?: number | null | undefined;
+  pageSize?: number | null | undefined;
 }>;
 
 
-export type GetTagsQuery = { __typename?: 'Query', getTags: Array<{ __typename?: 'Tag', _id: string, complete: boolean, entry: { __typename?: 'Entry', _id: string, organization: string, entryID: string, contentType: string, creator: string, dateCreated: any, meta?: any | null, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }, data?: Array<{ __typename?: 'TagField', type: Types.TagFieldType, name: string, field?: { __typename: 'AslLexField', lexiconEntry: { __typename?: 'LexiconEntry', key: string, primary: string, video: string, lexicon: string, associates: Array<string>, fields: any } } | { __typename: 'BooleanField', boolValue: boolean } | { __typename: 'FreeTextField', textValue: string } | { __typename: 'NumericField', numericValue: number } | { __typename: 'SliderField', sliderValue: number } | { __typename: 'VideoField', entries: Array<{ __typename?: 'Entry', _id: string, organization: string, entryID: string, contentType: string, creator: string, dateCreated: any, meta?: any | null, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }> } | null }> | null }> };
+export type GetTagsQuery = { getTags: Array<{ _id: string, complete: boolean, entry: { _id: string, organization: string, entryID: string, contentType: string, creator: string, dateCreated: unknown, meta: unknown, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }, data: Array<{ type: Types.TagFieldType, name: string, field:
+        | { __typename: 'AslLexField', lexiconEntry: { key: string, primary: string, video: string, lexicon: string, associates: Array<string>, fields: unknown } }
+        | { __typename: 'BooleanField', boolValue: boolean }
+        | { __typename: 'FreeTextField', textValue: string }
+        | { __typename: 'NumericField', numericValue: number }
+        | { __typename: 'SliderField', sliderValue: number }
+        | { __typename: 'VideoField', entries: Array<{ _id: string, organization: string, entryID: string, contentType: string, creator: string, dateCreated: unknown, meta: unknown, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }> }
+       | null }> | null }> };
 
-export type CountTagForStudyQueryVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
+export type CountTagForStudyQueryVariables = Exact<{
+  study: string | number;
 }>;
 
 
-export type CountTagForStudyQuery = { __typename?: 'Query', countTagForStudy: number };
+export type CountTagForStudyQuery = { countTagForStudy: number };
 
-export type CountTrainingTagForStudyQueryVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  user: Types.Scalars['String']['input'];
+export type CountTrainingTagForStudyQueryVariables = Exact<{
+  study: string | number;
+  user: string;
 }>;
 
 
-export type CountTrainingTagForStudyQuery = { __typename?: 'Query', countTrainingTagForStudy: number };
+export type CountTrainingTagForStudyQuery = { countTrainingTagForStudy: number };
 
-export type GetTrainingTagsQueryVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  user: Types.Scalars['String']['input'];
-  page?: Types.InputMaybe<Types.Scalars['Int']['input']>;
-  pageSize?: Types.InputMaybe<Types.Scalars['Int']['input']>;
+export type CountTagsByUserForStudyQueryVariables = Exact<{
+  study: string | number;
 }>;
 
 
-export type GetTrainingTagsQuery = { __typename?: 'Query', getTrainingTags: Array<{ __typename?: 'Tag', _id: string, complete: boolean, entry: { __typename?: 'Entry', _id: string, organization: string, entryID: string, contentType: string, creator: string, dateCreated: any, meta?: any | null, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }, data?: Array<{ __typename?: 'TagField', type: Types.TagFieldType, name: string, field?: { __typename: 'AslLexField', lexiconEntry: { __typename?: 'LexiconEntry', key: string, primary: string, video: string, lexicon: string, associates: Array<string>, fields: any } } | { __typename: 'BooleanField', boolValue: boolean } | { __typename: 'FreeTextField', textValue: string } | { __typename: 'NumericField', numericValue: number } | { __typename: 'SliderField', sliderValue: number } | { __typename: 'VideoField', entries: Array<{ __typename?: 'Entry', _id: string, organization: string, entryID: string, contentType: string, creator: string, dateCreated: any, meta?: any | null, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }> } | null }> | null }> };
+export type CountTagsByUserForStudyQuery = { countTagsByUserForStudy: number };
+
+export type GetTrainingTagsQueryVariables = Exact<{
+  study: string | number;
+  user: string;
+  page?: number | null | undefined;
+  pageSize?: number | null | undefined;
+}>;
+
+
+export type GetTrainingTagsQuery = { getTrainingTags: Array<{ _id: string, complete: boolean, entry: { _id: string, organization: string, entryID: string, contentType: string, creator: string, dateCreated: unknown, meta: unknown, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }, data: Array<{ type: Types.TagFieldType, name: string, field:
+        | { __typename: 'AslLexField', lexiconEntry: { key: string, primary: string, video: string, lexicon: string, associates: Array<string>, fields: unknown } }
+        | { __typename: 'BooleanField', boolValue: boolean }
+        | { __typename: 'FreeTextField', textValue: string }
+        | { __typename: 'NumericField', numericValue: number }
+        | { __typename: 'SliderField', sliderValue: number }
+        | { __typename: 'VideoField', entries: Array<{ _id: string, organization: string, entryID: string, contentType: string, creator: string, dateCreated: unknown, meta: unknown, signedUrl: string, signedUrlExpiration: number, isTraining: boolean }> }
+       | null }> | null }> };
 
 
 export const CreateTagsDocument = gql`
@@ -257,7 +293,7 @@ export const IsEntryEnabledDocument = gql`
  *   },
  * });
  */
-export function useIsEntryEnabledQuery(baseOptions: Apollo.QueryHookOptions<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>) {
+export function useIsEntryEnabledQuery(baseOptions: Apollo.QueryHookOptions<IsEntryEnabledQuery, IsEntryEnabledQueryVariables> & ({ variables: IsEntryEnabledQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>(IsEntryEnabledDocument, options);
       }
@@ -265,8 +301,16 @@ export function useIsEntryEnabledLazyQuery(baseOptions?: Apollo.LazyQueryHookOpt
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>(IsEntryEnabledDocument, options);
         }
+// @ts-ignore
+export function useIsEntryEnabledSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>): Apollo.UseSuspenseQueryResult<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>;
+export function useIsEntryEnabledSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>): Apollo.UseSuspenseQueryResult<IsEntryEnabledQuery | undefined, IsEntryEnabledQueryVariables>;
+export function useIsEntryEnabledSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>(IsEntryEnabledDocument, options);
+        }
 export type IsEntryEnabledQueryHookResult = ReturnType<typeof useIsEntryEnabledQuery>;
 export type IsEntryEnabledLazyQueryHookResult = ReturnType<typeof useIsEntryEnabledLazyQuery>;
+export type IsEntryEnabledSuspenseQueryHookResult = ReturnType<typeof useIsEntryEnabledSuspenseQuery>;
 export type IsEntryEnabledQueryResult = Apollo.QueryResult<IsEntryEnabledQuery, IsEntryEnabledQueryVariables>;
 export const AssignTagDocument = gql`
     mutation assignTag($study: ID!) {
@@ -482,7 +526,7 @@ export const GetTagsDocument = gql`
  *   },
  * });
  */
-export function useGetTagsQuery(baseOptions: Apollo.QueryHookOptions<GetTagsQuery, GetTagsQueryVariables>) {
+export function useGetTagsQuery(baseOptions: Apollo.QueryHookOptions<GetTagsQuery, GetTagsQueryVariables> & ({ variables: GetTagsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetTagsQuery, GetTagsQueryVariables>(GetTagsDocument, options);
       }
@@ -490,8 +534,16 @@ export function useGetTagsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<Ge
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetTagsQuery, GetTagsQueryVariables>(GetTagsDocument, options);
         }
+// @ts-ignore
+export function useGetTagsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetTagsQuery, GetTagsQueryVariables>): Apollo.UseSuspenseQueryResult<GetTagsQuery, GetTagsQueryVariables>;
+export function useGetTagsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetTagsQuery, GetTagsQueryVariables>): Apollo.UseSuspenseQueryResult<GetTagsQuery | undefined, GetTagsQueryVariables>;
+export function useGetTagsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetTagsQuery, GetTagsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetTagsQuery, GetTagsQueryVariables>(GetTagsDocument, options);
+        }
 export type GetTagsQueryHookResult = ReturnType<typeof useGetTagsQuery>;
 export type GetTagsLazyQueryHookResult = ReturnType<typeof useGetTagsLazyQuery>;
+export type GetTagsSuspenseQueryHookResult = ReturnType<typeof useGetTagsSuspenseQuery>;
 export type GetTagsQueryResult = Apollo.QueryResult<GetTagsQuery, GetTagsQueryVariables>;
 export const CountTagForStudyDocument = gql`
     query countTagForStudy($study: ID!) {
@@ -515,7 +567,7 @@ export const CountTagForStudyDocument = gql`
  *   },
  * });
  */
-export function useCountTagForStudyQuery(baseOptions: Apollo.QueryHookOptions<CountTagForStudyQuery, CountTagForStudyQueryVariables>) {
+export function useCountTagForStudyQuery(baseOptions: Apollo.QueryHookOptions<CountTagForStudyQuery, CountTagForStudyQueryVariables> & ({ variables: CountTagForStudyQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<CountTagForStudyQuery, CountTagForStudyQueryVariables>(CountTagForStudyDocument, options);
       }
@@ -523,8 +575,16 @@ export function useCountTagForStudyLazyQuery(baseOptions?: Apollo.LazyQueryHookO
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<CountTagForStudyQuery, CountTagForStudyQueryVariables>(CountTagForStudyDocument, options);
         }
+// @ts-ignore
+export function useCountTagForStudySuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<CountTagForStudyQuery, CountTagForStudyQueryVariables>): Apollo.UseSuspenseQueryResult<CountTagForStudyQuery, CountTagForStudyQueryVariables>;
+export function useCountTagForStudySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CountTagForStudyQuery, CountTagForStudyQueryVariables>): Apollo.UseSuspenseQueryResult<CountTagForStudyQuery | undefined, CountTagForStudyQueryVariables>;
+export function useCountTagForStudySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CountTagForStudyQuery, CountTagForStudyQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<CountTagForStudyQuery, CountTagForStudyQueryVariables>(CountTagForStudyDocument, options);
+        }
 export type CountTagForStudyQueryHookResult = ReturnType<typeof useCountTagForStudyQuery>;
 export type CountTagForStudyLazyQueryHookResult = ReturnType<typeof useCountTagForStudyLazyQuery>;
+export type CountTagForStudySuspenseQueryHookResult = ReturnType<typeof useCountTagForStudySuspenseQuery>;
 export type CountTagForStudyQueryResult = Apollo.QueryResult<CountTagForStudyQuery, CountTagForStudyQueryVariables>;
 export const CountTrainingTagForStudyDocument = gql`
     query countTrainingTagForStudy($study: ID!, $user: String!) {
@@ -549,7 +609,7 @@ export const CountTrainingTagForStudyDocument = gql`
  *   },
  * });
  */
-export function useCountTrainingTagForStudyQuery(baseOptions: Apollo.QueryHookOptions<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>) {
+export function useCountTrainingTagForStudyQuery(baseOptions: Apollo.QueryHookOptions<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables> & ({ variables: CountTrainingTagForStudyQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>(CountTrainingTagForStudyDocument, options);
       }
@@ -557,9 +617,58 @@ export function useCountTrainingTagForStudyLazyQuery(baseOptions?: Apollo.LazyQu
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>(CountTrainingTagForStudyDocument, options);
         }
+// @ts-ignore
+export function useCountTrainingTagForStudySuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>): Apollo.UseSuspenseQueryResult<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>;
+export function useCountTrainingTagForStudySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>): Apollo.UseSuspenseQueryResult<CountTrainingTagForStudyQuery | undefined, CountTrainingTagForStudyQueryVariables>;
+export function useCountTrainingTagForStudySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>(CountTrainingTagForStudyDocument, options);
+        }
 export type CountTrainingTagForStudyQueryHookResult = ReturnType<typeof useCountTrainingTagForStudyQuery>;
 export type CountTrainingTagForStudyLazyQueryHookResult = ReturnType<typeof useCountTrainingTagForStudyLazyQuery>;
+export type CountTrainingTagForStudySuspenseQueryHookResult = ReturnType<typeof useCountTrainingTagForStudySuspenseQuery>;
 export type CountTrainingTagForStudyQueryResult = Apollo.QueryResult<CountTrainingTagForStudyQuery, CountTrainingTagForStudyQueryVariables>;
+export const CountTagsByUserForStudyDocument = gql`
+    query countTagsByUserForStudy($study: ID!) {
+  countTagsByUserForStudy(study: $study)
+}
+    `;
+
+/**
+ * __useCountTagsByUserForStudyQuery__
+ *
+ * To run a query within a React component, call `useCountTagsByUserForStudyQuery` and pass it any options that fit your needs.
+ * When your component renders, `useCountTagsByUserForStudyQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useCountTagsByUserForStudyQuery({
+ *   variables: {
+ *      study: // value for 'study'
+ *   },
+ * });
+ */
+export function useCountTagsByUserForStudyQuery(baseOptions: Apollo.QueryHookOptions<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables> & ({ variables: CountTagsByUserForStudyQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>(CountTagsByUserForStudyDocument, options);
+      }
+export function useCountTagsByUserForStudyLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>(CountTagsByUserForStudyDocument, options);
+        }
+// @ts-ignore
+export function useCountTagsByUserForStudySuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>): Apollo.UseSuspenseQueryResult<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>;
+export function useCountTagsByUserForStudySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>): Apollo.UseSuspenseQueryResult<CountTagsByUserForStudyQuery | undefined, CountTagsByUserForStudyQueryVariables>;
+export function useCountTagsByUserForStudySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>(CountTagsByUserForStudyDocument, options);
+        }
+export type CountTagsByUserForStudyQueryHookResult = ReturnType<typeof useCountTagsByUserForStudyQuery>;
+export type CountTagsByUserForStudyLazyQueryHookResult = ReturnType<typeof useCountTagsByUserForStudyLazyQuery>;
+export type CountTagsByUserForStudySuspenseQueryHookResult = ReturnType<typeof useCountTagsByUserForStudySuspenseQuery>;
+export type CountTagsByUserForStudyQueryResult = Apollo.QueryResult<CountTagsByUserForStudyQuery, CountTagsByUserForStudyQueryVariables>;
 export const GetTrainingTagsDocument = gql`
     query getTrainingTags($study: ID!, $user: String!, $page: Int, $pageSize: Int) {
   getTrainingTags(study: $study, user: $user, page: $page, pageSize: $pageSize) {
@@ -643,7 +752,7 @@ export const GetTrainingTagsDocument = gql`
  *   },
  * });
  */
-export function useGetTrainingTagsQuery(baseOptions: Apollo.QueryHookOptions<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>) {
+export function useGetTrainingTagsQuery(baseOptions: Apollo.QueryHookOptions<GetTrainingTagsQuery, GetTrainingTagsQueryVariables> & ({ variables: GetTrainingTagsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>(GetTrainingTagsDocument, options);
       }
@@ -651,6 +760,14 @@ export function useGetTrainingTagsLazyQuery(baseOptions?: Apollo.LazyQueryHookOp
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>(GetTrainingTagsDocument, options);
         }
+// @ts-ignore
+export function useGetTrainingTagsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>): Apollo.UseSuspenseQueryResult<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>;
+export function useGetTrainingTagsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>): Apollo.UseSuspenseQueryResult<GetTrainingTagsQuery | undefined, GetTrainingTagsQueryVariables>;
+export function useGetTrainingTagsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>(GetTrainingTagsDocument, options);
+        }
 export type GetTrainingTagsQueryHookResult = ReturnType<typeof useGetTrainingTagsQuery>;
 export type GetTrainingTagsLazyQueryHookResult = ReturnType<typeof useGetTrainingTagsLazyQuery>;
+export type GetTrainingTagsSuspenseQueryHookResult = ReturnType<typeof useGetTrainingTagsSuspenseQuery>;
 export type GetTrainingTagsQueryResult = Apollo.QueryResult<GetTrainingTagsQuery, GetTrainingTagsQueryVariables>;

@@ -91,8 +91,8 @@ export const TagForm: React.FC<TagFormProps> = (props) => {
     <Box sx={{ maxWidth: 500 }}>
       <Stack direction="column" spacing={2}>
         <JsonForms
-          schema={props.study.tagSchema.dataSchema}
-          uischema={props.study.tagSchema.uiSchema}
+          schema={props.study.tagSchema.dataSchema as any}
+          uischema={props.study.tagSchema.uiSchema as any}
           data={data}
           onChange={({ data, errors }) => handleFormChange(data, errors)}
           renderers={renderers}

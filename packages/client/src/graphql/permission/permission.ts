@@ -1,83 +1,88 @@
 /* Generated File DO NOT EDIT. */
 /* tslint:disable */
+//@ts-nocheck
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
 import * as Types from '../graphql';
 
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type GetProjectPermissionsQueryVariables = Types.Exact<{
-  project: Types.Scalars['ID']['input'];
+export type GetProjectPermissionsQueryVariables = Exact<{
+  project: string | number;
 }>;
 
 
-export type GetProjectPermissionsQuery = { __typename?: 'Query', getProjectPermissions: Array<{ __typename?: 'ProjectPermissionModel', isProjectAdmin: boolean, editable: boolean, user: { __typename?: 'User', uid: string, email?: string | null, displayName?: string | null, photoURL?: string | null } }> };
+export type GetProjectPermissionsQuery = { getProjectPermissions: Array<{ isProjectAdmin: boolean, editable: boolean, user: { uid: string, email: string | null, displayName: string | null, photoURL: string | null } }> };
 
-export type GrantProjectPermissionsMutationVariables = Types.Exact<{
-  project: Types.Scalars['ID']['input'];
-  user: Types.Scalars['ID']['input'];
-  isAdmin: Types.Scalars['Boolean']['input'];
+export type GrantProjectPermissionsMutationVariables = Exact<{
+  project: string | number;
+  user: string | number;
+  isAdmin: boolean;
 }>;
 
 
-export type GrantProjectPermissionsMutation = { __typename?: 'Mutation', grantProjectPermissions: boolean };
+export type GrantProjectPermissionsMutation = { grantProjectPermissions: boolean };
 
-export type GetStudyPermissionsQueryVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
+export type GetStudyPermissionsQueryVariables = Exact<{
+  study: string | number;
 }>;
 
 
-export type GetStudyPermissionsQuery = { __typename?: 'Query', getStudyPermissions: Array<{ __typename?: 'StudyPermissionModel', isStudyAdmin: boolean, isStudyAdminEditable: boolean, isContributor: boolean, isContributorEditable: boolean, isTrained: boolean, isTrainedEditable: boolean, user: { __typename?: 'User', uid: string, email?: string | null, displayName?: string | null, photoURL?: string | null } }> };
+export type GetStudyPermissionsQuery = { getStudyPermissions: Array<{ isStudyAdmin: boolean, isStudyAdminEditable: boolean, isContributor: boolean, isContributorEditable: boolean, isTrained: boolean, isTrainedEditable: boolean, user: { uid: string, email: string | null, displayName: string | null, photoURL: string | null } }> };
 
-export type GrantStudyAdminMutationVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  user: Types.Scalars['ID']['input'];
-  isAdmin: Types.Scalars['Boolean']['input'];
+export type GrantStudyAdminMutationVariables = Exact<{
+  study: string | number;
+  user: string | number;
+  isAdmin: boolean;
 }>;
 
 
-export type GrantStudyAdminMutation = { __typename?: 'Mutation', grantStudyAdmin: boolean };
+export type GrantStudyAdminMutation = { grantStudyAdmin: boolean };
 
-export type GrantContributorMutationVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  user: Types.Scalars['ID']['input'];
-  isContributor: Types.Scalars['Boolean']['input'];
+export type GrantContributorMutationVariables = Exact<{
+  study: string | number;
+  user: string | number;
+  isContributor: boolean;
 }>;
 
 
-export type GrantContributorMutation = { __typename?: 'Mutation', grantContributor: boolean };
+export type GrantContributorMutation = { grantContributor: boolean };
 
-export type GrantTrainedContributorMutationVariables = Types.Exact<{
-  study: Types.Scalars['ID']['input'];
-  user: Types.Scalars['ID']['input'];
-  isTrained: Types.Scalars['Boolean']['input'];
+export type GrantTrainedContributorMutationVariables = Exact<{
+  study: string | number;
+  user: string | number;
+  isTrained: boolean;
 }>;
 
 
-export type GrantTrainedContributorMutation = { __typename?: 'Mutation', grantTrainedContributor: boolean };
+export type GrantTrainedContributorMutation = { grantTrainedContributor: boolean };
 
-export type GetDatasetProjectPermissionsQueryVariables = Types.Exact<{
-  project: Types.Scalars['ID']['input'];
+export type GetDatasetProjectPermissionsQueryVariables = Exact<{
+  project: string | number;
 }>;
 
 
-export type GetDatasetProjectPermissionsQuery = { __typename?: 'Query', getDatasetProjectPermissions: Array<{ __typename?: 'DatasetProjectPermission', projectHasAccess: boolean, dataset: { __typename?: 'Dataset', _id: string, name: string, description: string } }> };
+export type GetDatasetProjectPermissionsQuery = { getDatasetProjectPermissions: Array<{ projectHasAccess: boolean, dataset: { _id: string, name: string, description: string } }> };
 
-export type GrantProjectDatasetAccessMutationVariables = Types.Exact<{
-  project: Types.Scalars['ID']['input'];
-  dataset: Types.Scalars['ID']['input'];
-  hasAccess: Types.Scalars['Boolean']['input'];
+export type GrantProjectDatasetAccessMutationVariables = Exact<{
+  project: string | number;
+  dataset: string | number;
+  hasAccess: boolean;
 }>;
 
 
-export type GrantProjectDatasetAccessMutation = { __typename?: 'Mutation', grantProjectDatasetAccess: boolean };
+export type GrantProjectDatasetAccessMutation = { grantProjectDatasetAccess: boolean };
 
-export type GetRolesQueryVariables = Types.Exact<{
-  project?: Types.InputMaybe<Types.Scalars['ID']['input']>;
-  study?: Types.InputMaybe<Types.Scalars['ID']['input']>;
+export type GetRolesQueryVariables = Exact<{
+  project?: string | number | null | undefined;
+  study?: string | number | null | undefined;
 }>;
 
 
-export type GetRolesQuery = { __typename?: 'Query', getRoles: { __typename?: 'Permission', owner: boolean, projectAdmin: boolean, studyAdmin: boolean, trainedContributor: boolean, contributor: boolean } };
+export type GetRolesQuery = { getRoles: { owner: boolean, projectAdmin: boolean, studyAdmin: boolean, trainedContributor: boolean, contributor: boolean } };
 
 
 export const GetProjectPermissionsDocument = gql`
@@ -111,7 +116,7 @@ export const GetProjectPermissionsDocument = gql`
  *   },
  * });
  */
-export function useGetProjectPermissionsQuery(baseOptions: Apollo.QueryHookOptions<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>) {
+export function useGetProjectPermissionsQuery(baseOptions: Apollo.QueryHookOptions<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables> & ({ variables: GetProjectPermissionsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>(GetProjectPermissionsDocument, options);
       }
@@ -119,8 +124,16 @@ export function useGetProjectPermissionsLazyQuery(baseOptions?: Apollo.LazyQuery
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>(GetProjectPermissionsDocument, options);
         }
+// @ts-ignore
+export function useGetProjectPermissionsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>;
+export function useGetProjectPermissionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetProjectPermissionsQuery | undefined, GetProjectPermissionsQueryVariables>;
+export function useGetProjectPermissionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>(GetProjectPermissionsDocument, options);
+        }
 export type GetProjectPermissionsQueryHookResult = ReturnType<typeof useGetProjectPermissionsQuery>;
 export type GetProjectPermissionsLazyQueryHookResult = ReturnType<typeof useGetProjectPermissionsLazyQuery>;
+export type GetProjectPermissionsSuspenseQueryHookResult = ReturnType<typeof useGetProjectPermissionsSuspenseQuery>;
 export type GetProjectPermissionsQueryResult = Apollo.QueryResult<GetProjectPermissionsQuery, GetProjectPermissionsQueryVariables>;
 export const GrantProjectPermissionsDocument = gql`
     mutation grantProjectPermissions($project: ID!, $user: ID!, $isAdmin: Boolean!) {
@@ -190,7 +203,7 @@ export const GetStudyPermissionsDocument = gql`
  *   },
  * });
  */
-export function useGetStudyPermissionsQuery(baseOptions: Apollo.QueryHookOptions<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>) {
+export function useGetStudyPermissionsQuery(baseOptions: Apollo.QueryHookOptions<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables> & ({ variables: GetStudyPermissionsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>(GetStudyPermissionsDocument, options);
       }
@@ -198,8 +211,16 @@ export function useGetStudyPermissionsLazyQuery(baseOptions?: Apollo.LazyQueryHo
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>(GetStudyPermissionsDocument, options);
         }
+// @ts-ignore
+export function useGetStudyPermissionsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>;
+export function useGetStudyPermissionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetStudyPermissionsQuery | undefined, GetStudyPermissionsQueryVariables>;
+export function useGetStudyPermissionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>(GetStudyPermissionsDocument, options);
+        }
 export type GetStudyPermissionsQueryHookResult = ReturnType<typeof useGetStudyPermissionsQuery>;
 export type GetStudyPermissionsLazyQueryHookResult = ReturnType<typeof useGetStudyPermissionsLazyQuery>;
+export type GetStudyPermissionsSuspenseQueryHookResult = ReturnType<typeof useGetStudyPermissionsSuspenseQuery>;
 export type GetStudyPermissionsQueryResult = Apollo.QueryResult<GetStudyPermissionsQuery, GetStudyPermissionsQueryVariables>;
 export const GrantStudyAdminDocument = gql`
     mutation grantStudyAdmin($study: ID!, $user: ID!, $isAdmin: Boolean!) {
@@ -329,7 +350,7 @@ export const GetDatasetProjectPermissionsDocument = gql`
  *   },
  * });
  */
-export function useGetDatasetProjectPermissionsQuery(baseOptions: Apollo.QueryHookOptions<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>) {
+export function useGetDatasetProjectPermissionsQuery(baseOptions: Apollo.QueryHookOptions<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables> & ({ variables: GetDatasetProjectPermissionsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
         return Apollo.useQuery<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>(GetDatasetProjectPermissionsDocument, options);
       }
@@ -337,8 +358,16 @@ export function useGetDatasetProjectPermissionsLazyQuery(baseOptions?: Apollo.La
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>(GetDatasetProjectPermissionsDocument, options);
         }
+// @ts-ignore
+export function useGetDatasetProjectPermissionsSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>;
+export function useGetDatasetProjectPermissionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>): Apollo.UseSuspenseQueryResult<GetDatasetProjectPermissionsQuery | undefined, GetDatasetProjectPermissionsQueryVariables>;
+export function useGetDatasetProjectPermissionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>(GetDatasetProjectPermissionsDocument, options);
+        }
 export type GetDatasetProjectPermissionsQueryHookResult = ReturnType<typeof useGetDatasetProjectPermissionsQuery>;
 export type GetDatasetProjectPermissionsLazyQueryHookResult = ReturnType<typeof useGetDatasetProjectPermissionsLazyQuery>;
+export type GetDatasetProjectPermissionsSuspenseQueryHookResult = ReturnType<typeof useGetDatasetProjectPermissionsSuspenseQuery>;
 export type GetDatasetProjectPermissionsQueryResult = Apollo.QueryResult<GetDatasetProjectPermissionsQuery, GetDatasetProjectPermissionsQueryVariables>;
 export const GrantProjectDatasetAccessDocument = gql`
     mutation grantProjectDatasetAccess($project: ID!, $dataset: ID!, $hasAccess: Boolean!) {
@@ -414,6 +443,14 @@ export function useGetRolesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<G
           const options = {...defaultOptions, ...baseOptions}
           return Apollo.useLazyQuery<GetRolesQuery, GetRolesQueryVariables>(GetRolesDocument, options);
         }
+// @ts-ignore
+export function useGetRolesSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetRolesQuery, GetRolesQueryVariables>): Apollo.UseSuspenseQueryResult<GetRolesQuery, GetRolesQueryVariables>;
+export function useGetRolesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetRolesQuery, GetRolesQueryVariables>): Apollo.UseSuspenseQueryResult<GetRolesQuery | undefined, GetRolesQueryVariables>;
+export function useGetRolesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetRolesQuery, GetRolesQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetRolesQuery, GetRolesQueryVariables>(GetRolesDocument, options);
+        }
 export type GetRolesQueryHookResult = ReturnType<typeof useGetRolesQuery>;
 export type GetRolesLazyQueryHookResult = ReturnType<typeof useGetRolesLazyQuery>;
+export type GetRolesSuspenseQueryHookResult = ReturnType<typeof useGetRolesSuspenseQuery>;
 export type GetRolesQueryResult = Apollo.QueryResult<GetRolesQuery, GetRolesQueryVariables>;

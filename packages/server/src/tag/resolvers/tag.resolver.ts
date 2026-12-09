@@ -149,6 +149,24 @@ export class TagResolver {
   }
 
   @Query(() => Int)
+  async countTagsByUserForStudy(
+    @Args('study', { type: () => ID }, StudyPipe) study: Study,
+    @TokenContext() requestingUser: TokenPayload
+  ): Promise<number> {
+    // Determine if the user is considered "trained"
+    const isTrained: boolean = await this.enforcer.enforce(
+      requestingUser.user_id,
+      Roles.TRAINED_CONTRIBUTOR,
+      study._id.toString()
+    );
+    if (!isTrained) {
+      throw new UnauthorizedException();
+    }
+
+    return this.tagService.countTagsByUserForStudy(study, requestingUser.user_id);
+  }
+
+  @Query(() => Int)
   async countTrainingTagForStudy(
     @Args('study', { type: () => ID }, StudyPipe) study: Study,
     @Args('user') user: string,

@@ -93,6 +93,10 @@ export class TagService {
     return this.tagModel.countDocuments({ study: study._id, user: user, training: true });
   }
 
+  async countTagsByUserForStudy(study: Study, userID: string): Promise<number> {
+    return this.tagModel.countDocuments({ study: study._id, user: userID, training: false, complete: true });
+  }
+
   /**
    * Assign the user a tag as part of the training set.
    */
