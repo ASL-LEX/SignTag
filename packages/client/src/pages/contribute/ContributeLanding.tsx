@@ -61,7 +61,11 @@ const TagCount: React.FC<{ study: Study }> = ({ study }) => {
     fetchPolicy: 'network-only'
   });
 
-  return <Typography variant="body2">{t('tag.numberOfTagsCompleted')}: {count.data?.countTagsByUserForStudy}</Typography>;
+  return (
+    <Typography variant="body2">
+      {t('tag.numberOfTagsCompleted')}: {count.data?.countTagsByUserForStudy}
+    </Typography>
+  );
 };
 
 export const ContributeLanding: React.FC = () => {

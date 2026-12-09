@@ -4,7 +4,7 @@ import { AssignTagMutation } from '../graphql/tag/tag';
 import { useTranslation } from 'react-i18next';
 
 export interface EntryViewProps extends Omit<VideoViewProps, 'url'> {
-  entry: NonNullable<AssignTagMutation['assignTag']>['entry'];
+  entry: Pick<NonNullable<AssignTagMutation['assignTag']>['entry'], 'signedUrl' | 'contentType' | 'signlabRecording'>;
   showCue?: boolean;
 }
 
@@ -15,7 +15,12 @@ export const EntryView: React.FC<EntryViewProps> = (props) => {
   return getEntryView(props);
 };
 
-const getEntryView = (props: EntryViewProps) => {
+
+interface GetEntryViewProps extends Omit<VideoViewProps, 'url'> {
+  entry: Pick<NonNullable<AssignTagMutation['assignTag']>['entry'], 'signedUrl' | 'contentType'>
+}
+
+const getEntryView = (props: GetEntryViewProps) => {
   if (props.entry.contentType.startsWith('video/')) {
     return <VideoEntryView {...props} url={props.entry.signedUrl} />;
   }
@@ -26,7 +31,7 @@ const getEntryView = (props: EntryViewProps) => {
   return <p>Placeholder</p>;
 };
 
-const ImageEntryView: React.FC<EntryViewProps> = (props) => {
+const ImageEntryView: React.FC<GetEntryViewProps> = (props) => {
   return (
     <Box sx={{ maxWidth: props.width }}>
       <img src={props.entry.signedUrl} width="100%" />

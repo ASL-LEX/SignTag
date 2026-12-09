@@ -29,7 +29,7 @@ export const DatasetTable: React.FC<DatasetTableProps> = (props) => {
       field: 'view',
       headerName: t('common.view'),
       width: 350,
-      renderCell: (params) => <EntryView entry={params.row as Entry} width={300} />
+      renderCell: (params) => <EntryView entry={params.row} width={300} />
     },
     {
       field: 'entryID',

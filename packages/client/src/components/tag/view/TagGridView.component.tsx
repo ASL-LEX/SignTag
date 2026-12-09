@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { GetGridColDefs, TagViewTest } from '../../../types/TagColumnView';
-import { Entry, Study } from '../../../graphql/graphql';
+import { Study } from '../../../graphql/graphql';
 import {
   GridColDef,
   GridPaginationModel,
@@ -87,7 +87,7 @@ export const TagGridView: React.FC<TagGridViewProps> = ({
     for (const tag of tags) {
       const properties = {} as any;
 
-      for (const property of Object.getOwnPropertyNames(study.tagSchema.dataSchema.properties)) {
+      for (const property of Object.getOwnPropertyNames((study.tagSchema.dataSchema as any).properties)) {
         if (tag.data) {
           properties[property] = tag.data!.find((row) => row.name === property);
         }
@@ -107,7 +107,7 @@ export const TagGridView: React.FC<TagGridViewProps> = ({
       field: 'entryView',
       headerName: t('components.tagView.originalEntry'),
       width: 350,
-      renderCell: (params: GridRenderCellParams) => <EntryView entry={params.row.entry as Entry} width={300} />
+      renderCell: (params: GridRenderCellParams) => <EntryView entry={params.row.entry} width={300} />
     }
   ];
 
@@ -120,10 +120,10 @@ export const TagGridView: React.FC<TagGridViewProps> = ({
   ];
 
   // Generate the dynamic columns for the grid
-  const dataColunms: GridColDef[] = Object.getOwnPropertyNames(study.tagSchema.dataSchema.properties)
+  const dataColunms: GridColDef[] = Object.getOwnPropertyNames((study.tagSchema.dataSchema as any).properties)
     .map((property: string) => {
-      const fieldSchema = study.tagSchema.dataSchema.properties[property];
-      const fieldUiSchema = study.tagSchema.uiSchema.elements.find(
+      const fieldSchema = (study.tagSchema.dataSchema as any).properties[property];
+      const fieldUiSchema = (study.tagSchema.uiSchema as any).elements.find(
         (element: any) => element.scope === `#/properties/${property}`
       );
 
@@ -131,7 +131,7 @@ export const TagGridView: React.FC<TagGridViewProps> = ({
         throw new Error(`Could not find schema for property ${property}`);
       }
 
-      const context = { rootSchema: study.tagSchema.dataSchema, config: {} };
+      const context = { rootSchema: study.tagSchema.dataSchema as any, config: {} };
       const reactNode = tagColumnViews
         .filter((view) => view.tester(fieldUiSchema, fieldSchema, context))
         .sort((a, b) => b.tester(fieldUiSchema, fieldSchema, context) - a.tester(fieldUiSchema, fieldSchema, context));

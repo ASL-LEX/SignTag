@@ -29,7 +29,7 @@ export const TagProvider: FC<TagProviderProps> = ({ children }) => {
   }, [permission]);
 
   useEffect(() => {
-    setTag(assignTagResult.data?.assignTag);
+    setTag(assignTagResult.data?.assignTag || null);
   }, [assignTagResult.data]);
 
   const requestTag = () => {
