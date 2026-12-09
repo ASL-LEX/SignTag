@@ -210,6 +210,7 @@
     "noTagsRemaining": "No tags Remaining",
     "startRecording": "Start Recording",
     "stopRecording": "Stop Recording",
-    "videoRequiredOptional": "Required: {{ minimum }}, Optional Max: {{ max }}"
+    "videoRequiredOptional": "Required: {{ minimum }}, Optional Max: {{ max }}",
+    "numberOfTagsCompleted": "Number of tags completed"
   }
 }

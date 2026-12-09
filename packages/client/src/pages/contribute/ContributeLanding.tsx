@@ -52,6 +52,8 @@ const ContributeLandingInternal: React.FC = () => {
 };
 
 const TagCount: React.FC<{ study: Study }> = ({ study }) => {
+  const { t } = useTranslation();
+
   const count = useCountTagsByUserForStudyQuery({
     variables: {
       study: study._id
@@ -59,9 +61,7 @@ const TagCount: React.FC<{ study: Study }> = ({ study }) => {
     fetchPolicy: 'network-only'
   });
 
-  console.log(count);
-
-  return <Typography variant="body2">Number of Tags Completed: {count.data?.countTagsByUserForStudy}</Typography>;
+  return <Typography variant="body2">{t('tag.numberOfTagsCompleted')}: {count.data?.countTagsByUserForStudy}</Typography>;
 };
 
 export const ContributeLanding: React.FC = () => {
