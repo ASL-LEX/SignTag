@@ -15,9 +15,8 @@ export const EntryView: React.FC<EntryViewProps> = (props) => {
   return getEntryView(props);
 };
 
-
 interface GetEntryViewProps extends Omit<VideoViewProps, 'url'> {
-  entry: Pick<NonNullable<AssignTagMutation['assignTag']>['entry'], 'signedUrl' | 'contentType'>
+  entry: Pick<NonNullable<AssignTagMutation['assignTag']>['entry'], 'signedUrl' | 'contentType'>;
 }
 
 const getEntryView = (props: GetEntryViewProps) => {
