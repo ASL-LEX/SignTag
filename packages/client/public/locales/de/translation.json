@@ -207,6 +207,7 @@
     "noTagsRemaining": "Keine Einheiten übrig",
     "startRecording": "Aufnahme starten",
     "stopRecording": "Aufnahme stoppen",
-    "videoRequiredOptional": "Minimum: {{ minimum }}, Optionales Maximum: {{ max }}"
+    "videoRequiredOptional": "Minimum: {{ minimum }}, Optionales Maximum: {{ max }}",
+    "numberOfTagsCompleted": "Anzahl der abgeschlossenen Einheiten"
   }
 }
