@@ -91,4 +91,16 @@ export class EntryResolver {
     await this.entryService.delete(entry);
     return true;
   }
+
+  @Query(() => [ID])
+  async getEntryIDsForDataset(
+    @Args('dataset', { type: () => ID }, DatasetPipe) dataset: Dataset,
+    @TokenContext() user: TokenPayload
+  ): Promise<string[]> {
+    if (!(await this.enforcer.enforce(user.user_id, DatasetPermissions.READ, dataset._id.toString()))) {
+      throw new UnauthorizedException('User cannot read entries on this dataset');
+    }
+
+    return this.entryService.getEntryIDsForDataset(dataset);
+  }
 }

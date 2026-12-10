@@ -7,6 +7,7 @@ import { Checkbox, Switch, Typography } from '@mui/material';
 import { useProject } from '../context/Project.context';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from '../context/Snackbar.context';
+import { useGetEntryIDsForDatasetLazyQuery } from '../graphql/entry/entry';
 
 export interface TagTrainingComponentProps {
   setTrainingSet: Dispatch<SetStateAction<string[]>>;
@@ -21,6 +22,7 @@ export const TagTrainingComponent: React.FC<TagTrainingComponentProps> = (props)
   const [taggingSet, setTaggingSet] = useState<string[]>([]);
   const { t } = useTranslation();
   const { pushSnackbarMessage } = useSnackbar();
+  const [allEntryIDs] = useGetEntryIDsForDatasetLazyQuery();
 
   useEffect(() => {
     if (project) {
@@ -28,27 +30,53 @@ export const TagTrainingComponent: React.FC<TagTrainingComponentProps> = (props)
     }
   }, [project]);
 
-  const handleTrainingMassSelect = (checked: boolean, ids: Set<string>) => {
+  const handleTrainingMassSelect = async (checked: boolean, targetDatasetID: string | undefined) => {
+    // No dataset, no entries to select!
+    if (!targetDatasetID) {
+      return;
+    }
+
+    // First figure out all the entry IDs for the given dataset
+    const result = await allEntryIDs({ variables: { dataset: targetDatasetID } });
+    if (result.error) {
+      console.error(result.error);
+      return;
+    }
+
+    const entryIDs = result.data?.getEntryIDsForDataset || [];
+
     // If checked, add all the entries for the given dataset
     if (checked) {
-      const entryIDs = Array.from(ids).map((id) => id.toString());
       setTrainingSet(trainingSet.concat(entryIDs));
     }
     // If un-checked, remove all entries for the given dataset
     else {
-      setTrainingSet(trainingSet.filter((id) => !ids.has(id)));
+      setTrainingSet(trainingSet.filter((id) => !entryIDs.find((removeID) => removeID === id)));
     }
   };
 
-  const handleTaggingMassSelect = (checked: boolean, ids: Set<string>) => {
+  const handleTaggingMassSelect = async (checked: boolean, targetDatasetID: string | undefined) => {
+    // No dataset, no entries to select!
+    if (!targetDatasetID) {
+      return;
+    }
+
+    // First figure out all the entry IDs for the given dataset
+    const result = await allEntryIDs({ variables: { dataset: targetDatasetID } });
+    if (result.error) {
+      console.error(result.error);
+      return;
+    }
+
+    const entryIDs = result.data?.getEntryIDsForDataset || [];
+
     // If checked, add all the entries for the given dataset
     if (checked) {
-      const entryIDs = Array.from(ids).map((id) => id.toString());
       setTaggingSet(taggingSet.concat(entryIDs));
     }
     // If un-checked, remove all entries for the given dataset
     else {
-      setTaggingSet(taggingSet.filter((id) => !ids.has(id)));
+      setTaggingSet(taggingSet.filter((id) => !entryIDs.find((removeID) => removeID === id)));
     }
   };
 
@@ -61,11 +89,14 @@ export const TagTrainingComponent: React.FC<TagTrainingComponentProps> = (props)
       valueGetter: (_value, row) => !!trainingSet.find((id) => row._id == id),
       renderHeader: (_params: GridColumnHeaderParams) => {
         const grid = useGridApiContext();
-        const entryIDs = new Set<string>(Array.from(grid.current.getRowModels().keys()).map((id) => id.toString()));
+
+        // Infer the dataset from one of the selected entires
+        const targetDatasetID = grid.current.getRowModels().values().next()?.value?.dataset;
+
         return (
           <>
             <Typography variant="body2">Training</Typography>
-            <Checkbox onChange={(change) => handleTrainingMassSelect(change.target.checked, entryIDs)} />
+            <Checkbox onChange={(change) => handleTrainingMassSelect(change.target.checked, targetDatasetID)} />
           </>
         );
       },
@@ -91,11 +122,14 @@ export const TagTrainingComponent: React.FC<TagTrainingComponentProps> = (props)
       valueGetter: (_value, row) => !!taggingSet.find((id) => row._id == id),
       renderHeader: (_params: GridColumnHeaderParams) => {
         const grid = useGridApiContext();
-        const entryIDs = new Set<string>(Array.from(grid.current.getRowModels().keys()).map((id) => id.toString()));
+
+        // Infer the dataset from one of the selected entires
+        const targetDatasetID = grid.current.getRowModels().values().next()?.value?.dataset;
+
         return (
           <>
             <Typography variant="body2">Available for Tagging</Typography>
-            <Checkbox onChange={(change) => handleTaggingMassSelect(change.target.checked, entryIDs)} />
+            <Checkbox onChange={(change) => handleTaggingMassSelect(change.target.checked, targetDatasetID)} />
           </>
         );
       },

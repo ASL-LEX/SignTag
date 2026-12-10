@@ -37,3 +37,7 @@ query entryFromID($entry: ID!) {
 mutation deleteEntry($entry: ID!) {
   deleteEntry(entry: $entry)
 }
+
+query getEntryIDsForDataset($dataset: ID!) {
+  getEntryIDsForDataset(dataset: $dataset)
+}
