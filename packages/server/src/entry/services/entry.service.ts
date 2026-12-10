@@ -122,6 +122,6 @@ export class EntryService {
   /** Get just the IDs of each entry associated with a dataset */
   async getEntryIDsForDataset(dataset: Dataset): Promise<string[]> {
     const results = await this.entryModel.find({ dataset: dataset._id }).select('_id');
-    return results.map(result => result._id);
+    return results.map((result) => result._id);
   }
 }
