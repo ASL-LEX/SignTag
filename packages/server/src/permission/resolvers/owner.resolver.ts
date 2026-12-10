@@ -10,6 +10,7 @@ import { Roles } from '../permissions/roles';
 import { PermissionService } from '../permission.service';
 import { JwtAuthGuard } from '../../jwt/jwt.guard';
 import { OrganizationGuard } from '../../organization/organization.guard';
+import { FeatureFlag } from 'src/feature-flag/feature-flag.decorator';
 
 @UseGuards(JwtAuthGuard, OrganizationGuard)
 @Resolver()
@@ -20,6 +21,7 @@ export class OwnerPermissionResolver {
   ) {}
 
   @Mutation(() => Boolean)
+  @FeatureFlag('SIGNTAG_GRANT_OWNER_ENDPOINT')
   async grantOwner(
     @Args('targetUser', { type: () => ID }) targetUser: string,
     @TokenContext() requestingUser: TokenPayload,
