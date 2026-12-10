@@ -40,6 +40,13 @@ export type DeleteEntryMutationVariables = Exact<{
 
 export type DeleteEntryMutation = { deleteEntry: boolean };
 
+export type GetEntryIDsForDatasetQueryVariables = Exact<{
+  dataset: string | number;
+}>;
+
+
+export type GetEntryIDsForDatasetQuery = { getEntryIDsForDataset: Array<string> };
+
 
 export const EntryForDatasetDocument = gql`
     query entryForDataset($dataset: ID!, $page: Int, $pageSize: Int) {
@@ -221,3 +228,44 @@ export function useDeleteEntryMutation(baseOptions?: Apollo.MutationHookOptions<
 export type DeleteEntryMutationHookResult = ReturnType<typeof useDeleteEntryMutation>;
 export type DeleteEntryMutationResult = Apollo.MutationResult<DeleteEntryMutation>;
 export type DeleteEntryMutationOptions = Apollo.BaseMutationOptions<DeleteEntryMutation, DeleteEntryMutationVariables>;
+export const GetEntryIDsForDatasetDocument = gql`
+    query getEntryIDsForDataset($dataset: ID!) {
+  getEntryIDsForDataset(dataset: $dataset)
+}
+    `;
+
+/**
+ * __useGetEntryIDsForDatasetQuery__
+ *
+ * To run a query within a React component, call `useGetEntryIDsForDatasetQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetEntryIDsForDatasetQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetEntryIDsForDatasetQuery({
+ *   variables: {
+ *      dataset: // value for 'dataset'
+ *   },
+ * });
+ */
+export function useGetEntryIDsForDatasetQuery(baseOptions: Apollo.QueryHookOptions<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables> & ({ variables: GetEntryIDsForDatasetQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>(GetEntryIDsForDatasetDocument, options);
+      }
+export function useGetEntryIDsForDatasetLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>(GetEntryIDsForDatasetDocument, options);
+        }
+// @ts-ignore
+export function useGetEntryIDsForDatasetSuspenseQuery(baseOptions?: Apollo.SuspenseQueryHookOptions<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>): Apollo.UseSuspenseQueryResult<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>;
+export function useGetEntryIDsForDatasetSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>): Apollo.UseSuspenseQueryResult<GetEntryIDsForDatasetQuery | undefined, GetEntryIDsForDatasetQueryVariables>;
+export function useGetEntryIDsForDatasetSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>(GetEntryIDsForDatasetDocument, options);
+        }
+export type GetEntryIDsForDatasetQueryHookResult = ReturnType<typeof useGetEntryIDsForDatasetQuery>;
+export type GetEntryIDsForDatasetLazyQueryHookResult = ReturnType<typeof useGetEntryIDsForDatasetLazyQuery>;
+export type GetEntryIDsForDatasetSuspenseQueryHookResult = ReturnType<typeof useGetEntryIDsForDatasetSuspenseQuery>;
+export type GetEntryIDsForDatasetQueryResult = Apollo.QueryResult<GetEntryIDsForDatasetQuery, GetEntryIDsForDatasetQueryVariables>;

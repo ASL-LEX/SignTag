@@ -479,6 +479,7 @@ export type Query = {
   getDatasetProjectPermissions: Array<DatasetProjectPermission>;
   getDatasets: Array<Dataset>;
   getDatasetsByProject: Array<Dataset>;
+  getEntryIDsForDataset: Array<Scalars['ID']['output']>;
   getEntryUploadURL: Scalars['String']['output'];
   getOrganizations: Array<Organization>;
   getProjectPermissions: Array<ProjectPermissionModel>;
@@ -565,6 +566,11 @@ export type QueryGetDatasetProjectPermissionsArgs = {
 
 export type QueryGetDatasetsByProjectArgs = {
   project: Scalars['ID']['input'];
+};
+
+
+export type QueryGetEntryIDsForDatasetArgs = {
+  dataset: Scalars['ID']['input'];
 };
 
 
