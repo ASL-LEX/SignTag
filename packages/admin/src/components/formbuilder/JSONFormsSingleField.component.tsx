@@ -5,13 +5,14 @@ import { Card, CardActions, CardContent, CardHeader, FormHelperText, IconButton 
 import { useMemo, useState } from 'react';
 import { useInput } from 'react-admin';
 import type { ErrorObject } from 'ajv';
-import { FIELD_TYPES, type FieldFormData, type FieldValidationErrors } from './fields';
+import { FIELD_TYPES, type FieldFormData, type FieldSchemaFragment, type FieldValidationErrors } from './fields';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 interface JSONFormsSingleFieldProps {
   /** The path this field's generated schema fragment is reported to react-admin under. */
   source: string;
   deleteField: () => void;
+  updateField: (newSchemaFragment: FieldSchemaFragment) => void;
 }
 
 const DEFAULT_FIELD_TYPE = 'Free Text';
@@ -51,11 +52,14 @@ export const JSONFormsSingleField: React.FC<JSONFormsSingleFieldProps> = (props)
         ? { ...newData, fieldOptions: FIELD_TYPES[newData.fieldType].getDefaultOptions() }
         : (newData as FieldFormData);
 
+    console.log(resolvedData)
+
     // Update the stored data itself
     setData(resolvedData);
 
     // Pass the data up through React Admin
     field.onChange(FIELD_TYPES[resolvedData.fieldType].buildSchemaFragment(resolvedData));
+    console.log(FIELD_TYPES[resolvedData.fieldType].buildSchemaFragment(resolvedData))
   };
 
   return (

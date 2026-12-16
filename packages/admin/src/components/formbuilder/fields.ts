@@ -75,7 +75,7 @@ class FreeTextField implements FormFragment {
 
   buildSchemaFragment(field: FieldFormData): FieldSchemaFragment {
     return {
-      properties: { [field.name ?? '']: { type: 'string', description: field.description } },
+      properties: { [field.name ?? '']: { type: 'string', title: field.name, description: field.description } },
       uiElements: [{ type: 'Control', scope: `#/properties/${field.name}` }]
     };
   }
@@ -98,7 +98,7 @@ class NumericField implements FormFragment {
 
   buildSchemaFragment(field: FieldFormData): FieldSchemaFragment {
     return {
-      properties: { [field.name ?? '']: { type: 'number', description: field.description } },
+      properties: { [field.name ?? '']: { type: 'number', title: field.name, description: field.description } },
       uiElements: [{ type: 'Control', scope: `#/properties/${field.name}` }]
     };
   }
@@ -121,7 +121,7 @@ class BooleanField implements FormFragment {
 
   buildSchemaFragment(field: FieldFormData): FieldSchemaFragment {
     return {
-      properties: { [field.name ?? '']: { type: 'boolean', description: field.description } },
+      properties: { [field.name ?? '']: { type: 'boolean', title: field.name, description: field.description } },
       uiElements: [{ type: 'Control', scope: `#/properties/${field.name}` }]
     };
   }
@@ -160,6 +160,7 @@ class SliderField implements FormFragment {
       properties: {
         [field.name ?? '']: {
           type: 'number',
+          title: field.name,
           description: field.description,
           minimum: minimum as number,
           maximum: maximum as number,
@@ -228,7 +229,9 @@ class CategoricalField implements FormFragment {
   buildSchemaFragment(field: FieldFormData): FieldSchemaFragment {
     const userOptions = (field.fieldOptions.userOptions as string[] | undefined) ?? [];
     return {
-      properties: { [field.name ?? '']: { type: 'string', description: field.description, enum: userOptions } },
+      properties: {
+        [field.name ?? '']: { type: 'string', title: field.name, description: field.description, enum: userOptions }
+      },
       uiElements: [{ type: 'Control', scope: `#/properties/${field.name}` }]
     };
   }
@@ -291,7 +294,7 @@ class VideoOptionsField implements FormFragment {
 
   buildSchemaFragment(field: FieldFormData): FieldSchemaFragment {
     return {
-      properties: { [field.name ?? '']: { type: 'string', description: field.description } },
+      properties: { [field.name ?? '']: { type: 'string', title: field.name, description: field.description } },
       uiElements: [
         {
           type: 'Control',
@@ -327,9 +330,9 @@ class VideoOptionsField implements FormFragment {
 
 export const FIELD_TYPES: { [fieldKind: string]: FormFragment } = {
   'Free Text': new FreeTextField(),
-  'Numeric': new NumericField(),
+  Numeric: new NumericField(),
   'True/False Option': new BooleanField(),
-  'Slider': new SliderField(),
-  'Categorical': new CategoricalField(),
+  Slider: new SliderField(),
+  Categorical: new CategoricalField(),
   'List of Video Options': new VideoOptionsField()
 };
