@@ -28,7 +28,6 @@ export const NewProject: React.FC = () => {
     properties: {
       name: {
         type: 'string',
-        pattern: '^[a-zA-Z 0-9]*$',
         description: t('components.newProject.nameDescription')
       },
       description: {
