@@ -8,7 +8,79 @@ import type { ErrorObject } from 'ajv';
 import { FIELD_TYPES, type FieldFormData, type FieldValidationErrors } from './fields';
 import DeleteIcon from '@mui/icons-material/Delete';
 
+interface JSONFormsSingleFieldProps {
+  /** The path this field's generated schema fragment is reported to react-admin under. */
+  source: string;
+  deleteField: () => void;
+}
+
 const DEFAULT_FIELD_TYPE = 'Free Text';
+
+const INITIAL_DATA: FieldFormData = { fieldType: DEFAULT_FIELD_TYPE, fieldOptions: {} };
+
+export const JSONFormsSingleField: React.FC<JSONFormsSingleFieldProps> = (props) => {
+  const [data, setData] = useState<FieldFormData>(INITIAL_DATA);
+  const { schema, uischema } = useMemo(() => buildSchema(data.fieldType), [data.fieldType]);
+
+
+  const validationErrors = useMemo(
+    () => FIELD_TYPES[data.fieldType].validate(data.fieldOptions),
+    [data.fieldType, data.fieldOptions]
+  );
+
+  // Validation function for the input as a whole, used to propogate errors up to React Admin
+  const validate = () => {
+    const messages = Object.values(validationErrors);
+    return messages.length > 0 ? messages.join('; ') : undefined;
+  };
+
+  // Handle the React Admin Input implementation
+  const { field, fieldState } = useInput({
+    source: props.source,
+    defaultValue: FIELD_TYPES[data.fieldType].buildSchemaFragment(data),
+    validate
+  });
+
+  // Errors related to the field form, like a Slider whose maximum value is less than the minimum
+  const additionalErrors = useMemo(() => buildAdditionalErrors(validationErrors), [validationErrors]);
+
+  const handleChange = ({ data: newData }: Pick<JsonFormsCore, 'data' | 'errors'>) => {
+    // Check if the type has changed, if so update form fields
+    const resolvedData =
+      newData.fieldType !== data.fieldType
+        ? { ...newData, fieldOptions: FIELD_TYPES[newData.fieldType].getDefaultOptions() }
+        : (newData as FieldFormData);
+
+    // Update the stored data itself
+    setData(resolvedData);
+
+    // Pass the data up through React Admin
+    field.onChange(FIELD_TYPES[resolvedData.fieldType].buildSchemaFragment(resolvedData));
+  };
+
+  return (
+    <Card>
+      <CardHeader title={data.name ? data.name : 'Incomplete'} />
+      <CardContent>
+        <JsonForms
+          schema={schema}
+          uischema={uischema}
+          renderers={materialRenderers}
+          data={data}
+          onChange={handleChange}
+          additionalErrors={additionalErrors}
+        />
+        {fieldState.invalid && <FormHelperText error>{fieldState.error?.message}</FormHelperText>}
+      </CardContent>
+      <CardActions>
+        <IconButton onClick={props.deleteField}>
+          <DeleteIcon />
+        </IconButton>
+      </CardActions>
+    </Card>
+  );
+};
+
 
 /**
  * Builds the schema/UI schema for a single tag field, given the currently selected
@@ -23,7 +95,6 @@ const buildSchema = (fieldType: string): { schema: JsonSchema; uischema: UISchem
     properties: {
       name: {
         type: 'string',
-        pattern: '^[a-zA-Z 0-9]*$',
         description: 'Name of the new study'
       },
       description: {
@@ -85,73 +156,4 @@ const buildAdditionalErrors = (errors: FieldValidationErrors): ErrorObject[] =>
     message
   }));
 
-interface JSONFormsSingleFieldProps {
-  /** The path this field's generated schema fragment is reported to react-admin under. */
-  source: string;
-  deleteField: () => void;
-}
 
-const INITIAL_DATA: FieldFormData = { fieldType: DEFAULT_FIELD_TYPE, fieldOptions: {} };
-
-export const JSONFormsSingleField: React.FC<JSONFormsSingleFieldProps> = (props) => {
-  const [data, setData] = useState<FieldFormData>(INITIAL_DATA);
-  const { schema, uischema } = useMemo(() => buildSchema(data.fieldType || DEFAULT_FIELD_TYPE), [data.fieldType]);
-
-
-  const validationErrors = useMemo(
-    () => FIELD_TYPES[data.fieldType || DEFAULT_FIELD_TYPE].validate(data.fieldOptions),
-    [data.fieldType, data.fieldOptions]
-  );
-
-  // Validation function for the input as a whole, used to propogate errors up to React Admin
-  const validate = () => {
-    const messages = Object.values(validationErrors);
-    return messages.length > 0 ? messages.join('; ') : undefined;
-  };
-
-  // Handle the React Admin Input implementation
-  const { field, fieldState } = useInput({
-    source: props.source,
-    defaultValue: FIELD_TYPES[DEFAULT_FIELD_TYPE].buildSchemaFragment(INITIAL_DATA),
-    validate
-  });
-
-  // Errors related to the field form, like a Slider whose maximum value is less than the minimum
-  const additionalErrors = useMemo(() => buildAdditionalErrors(validationErrors), [validationErrors]);
-
-  const handleChange = ({ data: newData }: Pick<JsonFormsCore, 'data' | 'errors'>) => {
-    // Check if the type has changed, if so update form fields
-    const resolvedData =
-      newData.fieldType !== data.fieldType
-        ? { ...newData, fieldOptions: FIELD_TYPES[newData.fieldType].getDefaultOptions() }
-        : (newData as FieldFormData);
-
-    // Update the stored data itself
-    setData(resolvedData);
-
-    // Pass the data up through React Admin
-    field.onChange(FIELD_TYPES[resolvedData.fieldType || DEFAULT_FIELD_TYPE].buildSchemaFragment(resolvedData));
-  };
-
-  return (
-    <Card>
-      <CardHeader title={data.name ? data.name : 'Incomplete'} />
-      <CardContent>
-        <JsonForms
-          schema={schema}
-          uischema={uischema}
-          renderers={materialRenderers}
-          data={data}
-          onChange={handleChange}
-          additionalErrors={additionalErrors}
-        />
-        {fieldState.invalid && <FormHelperText error>{fieldState.error?.message}</FormHelperText>}
-      </CardContent>
-      <CardActions>
-        <IconButton onClick={props.deleteField}>
-          <DeleteIcon />
-        </IconButton>
-      </CardActions>
-    </Card>
-  );
-};
